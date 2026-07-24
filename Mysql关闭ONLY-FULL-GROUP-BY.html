@@ -19,22 +19,24 @@
   <meta name="author" content="ppaet">
   <meta name="keywords" content="">
   
-    <meta name="description" content="Mysql禁用ONLY_FULL_GROUP_BY首先找到mysql配置文件位置  mysql --help输出中有类似:Default options are read from the following files in the given order:&#x2F;etc&#x2F;my.cnf &#x2F;etc&#x2F;mysql&#x2F;my.cnf &#x2F;usr&#x2F;etc&#x2F;my.cnf ~&#x2F;.my.cnf   在&#x2F;etc&#x2F;my.cnf">
+    <meta name="description" content="介绍 MySQL 5.7 和 MySQL 8 关闭 ONLY_FULL_GROUP_BY 的 sql_mode 配置，并提供配置文件查找、重启和验证命令。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Mysql关闭ONLY_FULL_GROUP_BY">
+<meta property="og:title" content="MySQL 5.7&#x2F;8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法">
 <meta property="og:url" content="https://ppaet.github.io/Mysql%E5%85%B3%E9%97%ADONLY-FULL-GROUP-BY.html">
 <meta property="og:site_name" content="ppaet的个人博客">
-<meta property="og:description" content="Mysql禁用ONLY_FULL_GROUP_BY首先找到mysql配置文件位置  mysql --help输出中有类似:Default options are read from the following files in the given order:&#x2F;etc&#x2F;my.cnf &#x2F;etc&#x2F;mysql&#x2F;my.cnf &#x2F;usr&#x2F;etc&#x2F;my.cnf ~&#x2F;.my.cnf   在&#x2F;etc&#x2F;my.cnf">
+<meta property="og:description" content="介绍 MySQL 5.7 和 MySQL 8 关闭 ONLY_FULL_GROUP_BY 的 sql_mode 配置，并提供配置文件查找、重启和验证命令。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-08-18T08:20:36.000Z">
-<meta property="article:modified_time" content="2025-08-18T08:36:56.584Z">
+<meta property="article:modified_time" content="2026-07-24T02:20:48.208Z">
 <meta property="article:author" content="ppaet">
-<meta property="article:tag" content="mysql">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="ONLY_FULL_GROUP_BY">
+<meta property="article:tag" content="sql_mode">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>Mysql关闭ONLY_FULL_GROUP_BY - ppaet的个人博客</title>
+  <title>MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法 - ppaet的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -213,7 +215,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Mysql关闭ONLY_FULL_GROUP_BY"></span>
+            <span id="subtitle" data-typed-text="MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法"></span>
           
         </div>
 
@@ -236,7 +238,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          93 字
+          111 字
         
       </span>
     
@@ -293,18 +295,29 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Mysql关闭ONLY_FULL_GROUP_BY</h1>
+            <h1 id="seo-header">MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法</h1>
             
             
               <div class="markdown-body">
                 
-                <p>Mysql禁用ONLY_FULL_GROUP_BY<br>首先找到mysql配置文件位置<br>  <code>mysql --help</code><br>输出中有类似:<br><code>Default options are read from the following files in the given order:</code><br><code>/etc/my.cnf /etc/mysql/my.cnf /usr/etc/my.cnf ~/.my.cnf</code>  </p>
-<p>在<code>/etc/my.cnf /etc/mysql/my.cnf /usr/etc/my.cnf ~/.my.cnf</code>任意文件的<code>[mysqld]</code>下添加以下配置即可  </p>
-<h2 id="mysql5-7"><a href="#mysql5-7" class="headerlink" title="mysql5.7"></a>mysql5.7</h2><p><code>sql_mode=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION</code>  </p>
-<h2 id="mysql8"><a href="#mysql8" class="headerlink" title="mysql8"></a>mysql8</h2><p><code>sql_mode=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION</code>  </p>
-<h1 id=""><a href="#" class="headerlink" title=""></a></h1><p>重启mysql<br><code>systemctl restart mysql</code>  </p>
-<p>查看是否生效<br><code>SELECT @@sql_mode;</code>  </p>
-<p>输出中不再包含<code>ONLY_FULL_GROUP_BY</code>  </p>
+                <h2 id="查找-MySQL-配置文件"><a href="#查找-MySQL-配置文件" class="headerlink" title="查找 MySQL 配置文件"></a>查找 MySQL 配置文件</h2><p>首先执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">mysql --<span class="hljs-built_in">help</span><br></code></pre></td></tr></table></figure>
+
+<p>输出中会包含类似内容：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">Default options are read from the following files in the given order:<br>/etc/my.cnf /etc/mysql/my.cnf /usr/etc/my.cnf ~/.my.cnf<br></code></pre></td></tr></table></figure>
+
+<p>在其中任意一个配置文件的 <code>[mysqld]</code> 节点下添加对应版本的配置。</p>
+<h2 id="MySQL-5-7"><a href="#MySQL-5-7" class="headerlink" title="MySQL 5.7"></a>MySQL 5.7</h2><figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">sql_mode</span>=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION<br></code></pre></td></tr></table></figure>
+
+<h2 id="MySQL-8"><a href="#MySQL-8" class="headerlink" title="MySQL 8"></a>MySQL 8</h2><figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">sql_mode</span>=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION<br></code></pre></td></tr></table></figure>
+
+<h2 id="重启并验证"><a href="#重启并验证" class="headerlink" title="重启并验证"></a>重启并验证</h2><p>重启 MySQL：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">systemctl restart mysql<br></code></pre></td></tr></table></figure>
+
+<p>查看配置是否生效：</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">SELECT</span> @<span class="hljs-variable">@sql_mode</span>;<br></code></pre></td></tr></table></figure>
+
+<p>如果输出中不再包含 <code>ONLY_FULL_GROUP_BY</code>，说明配置已经生效。</p>
 
                 
               </div>
@@ -326,15 +339,12 @@
   <a href="/categories/%E8%BF%90%E7%BB%B4/" class="category-chain-item">运维</a>
   
   
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
+  
+  
 
-      </span>
-    
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/mysql/" class="category-chain-item">mysql</a>
-  
   
 
       </span>
@@ -348,7 +358,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/mysql/" class="print-no-link">#mysql</a>
+        <a href="/tags/MySQL/" class="print-no-link">#MySQL</a>
+      
+        <a href="/tags/ONLY-FULL-GROUP-BY/" class="print-no-link">#ONLY_FULL_GROUP_BY</a>
+      
+        <a href="/tags/sql-mode/" class="print-no-link">#sql_mode</a>
       
     </div>
   
@@ -360,7 +374,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>Mysql关闭ONLY_FULL_GROUP_BY</div>
+      <div>MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法</div>
       <div>https://ppaet.github.io/Mysql关闭ONLY-FULL-GROUP-BY.html</div>
     </div>
     <div class="license-meta">
@@ -405,9 +419,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/Docker%E5%AE%89%E8%A3%85ElasticSearch.html" title="Docker安装ElasticSearch">
+                      <a href="/Docker%E5%AE%89%E8%A3%85ElasticSearch.html" title="Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Docker安装ElasticSearch</span>
+                        <span class="hidden-mobile">Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -415,8 +429,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html" title="Docker安装配置RabbitMQ并安装x-delayed-message插件">
-                        <span class="hidden-mobile">Docker安装配置RabbitMQ并安装x-delayed-message插件</span>
+                      <a href="/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html" title="Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件">
+                        <span class="hidden-mobile">Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

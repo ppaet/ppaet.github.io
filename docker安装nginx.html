@@ -19,23 +19,24 @@
   <meta name="author" content="ppaet">
   <meta name="keywords" content="">
   
-    <meta name="description" content="docker安装nginxdocker run -p 80:80 -p 443:443 –name nginx -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;nginx.conf:&#x2F;etc&#x2F;nginx&#x2F;nginx.conf -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;co">
+    <meta name="description" content="使用 Docker 启动 Nginx，并挂载 nginx.conf、conf.d、日志、SSL 证书和网站文件目录的完整命令示例。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="docker安装nginx">
+<meta property="og:title" content="Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录">
 <meta property="og:url" content="https://ppaet.github.io/docker%E5%AE%89%E8%A3%85nginx.html">
 <meta property="og:site_name" content="ppaet的个人博客">
-<meta property="og:description" content="docker安装nginxdocker run -p 80:80 -p 443:443 –name nginx -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;nginx.conf:&#x2F;etc&#x2F;nginx&#x2F;nginx.conf -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;co">
+<meta property="og:description" content="使用 Docker 启动 Nginx，并挂载 nginx.conf、conf.d、日志、SSL 证书和网站文件目录的完整命令示例。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-08-11T03:37:53.000Z">
-<meta property="article:modified_time" content="2026-03-31T08:40:07.169Z">
+<meta property="article:modified_time" content="2026-07-24T02:20:48.205Z">
 <meta property="article:author" content="ppaet">
-<meta property="article:tag" content="nginx">
-<meta property="article:tag" content="docker">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="Nginx">
+<meta property="article:tag" content="SSL">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>docker安装nginx - ppaet的个人博客</title>
+  <title>Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录 - ppaet的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -214,7 +215,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="docker安装nginx"></span>
+            <span id="subtitle" data-typed-text="Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录"></span>
           
         </div>
 
@@ -237,7 +238,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          91 字
+          78 字
         
       </span>
     
@@ -294,12 +295,13 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">docker安装nginx</h1>
+            <h1 id="seo-header">Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录</h1>
             
             
               <div class="markdown-body">
                 
-                <p>docker安装nginx<br>docker run -p 80:80 -p 443:443 –name nginx -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;nginx.conf:&#x2F;etc&#x2F;nginx&#x2F;nginx.conf -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;conf.d:&#x2F;etc&#x2F;nginx&#x2F;conf.d -v &#x2F;docker-data&#x2F;nginx&#x2F;log:&#x2F;var&#x2F;log&#x2F;nginx -v &#x2F;docker-data&#x2F;nginx&#x2F;ssl:&#x2F;etc&#x2F;nginx&#x2F;ssl&#x2F; -v &#x2F;docker-data&#x2F;nginx&#x2F;html:&#x2F;usr&#x2F;share&#x2F;nginx&#x2F;html -d nginx:latest</p>
+                <p>使用 Docker 创建 Nginx 容器，并挂载配置、日志、证书和站点目录。</p>
+<h2 id="启动-Nginx"><a href="#启动-Nginx" class="headerlink" title="启动 Nginx"></a>启动 Nginx</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -p 80:80 -p 443:443 --name nginx -v /docker-data/nginx/conf/nginx.conf:/etc/nginx/nginx.conf -v /docker-data/nginx/conf/conf.d:/etc/nginx/conf.d -v /docker-data/nginx/log:/var/log/nginx -v /docker-data/nginx/ssl:/etc/nginx/ssl/ -v /docker-data/nginx/html:/usr/share/nginx/html -d nginx:latest<br></code></pre></td></tr></table></figure>
 
                 
               </div>
@@ -321,19 +323,9 @@
   <a href="/categories/%E8%BF%90%E7%BB%B4/" class="category-chain-item">运维</a>
   
   
-
-      </span>
-    
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/docker/" class="category-chain-item">docker</a>
-  
-  
     <span>></span>
     
-  <a href="/categories/docker/nginx/" class="category-chain-item">nginx</a>
+  <a href="/categories/%E8%BF%90%E7%BB%B4/Docker/" class="category-chain-item">Docker</a>
   
   
 
@@ -350,9 +342,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/nginx/" class="print-no-link">#nginx</a>
+        <a href="/tags/Docker/" class="print-no-link">#Docker</a>
       
-        <a href="/tags/docker/" class="print-no-link">#docker</a>
+        <a href="/tags/Nginx/" class="print-no-link">#Nginx</a>
+      
+        <a href="/tags/SSL/" class="print-no-link">#SSL</a>
       
     </div>
   
@@ -364,7 +358,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>docker安装nginx</div>
+      <div>Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录</div>
       <div>https://ppaet.github.io/docker安装nginx.html</div>
     </div>
     <div class="license-meta">
@@ -409,9 +403,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/docker%E5%AE%89%E8%A3%85redis-6-2-14.html" title="docker安装redis:6.2.14">
+                      <a href="/docker%E5%AE%89%E8%A3%85redis-6-2-14.html" title="Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">docker安装redis:6.2.14</span>
+                        <span class="hidden-mobile">Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

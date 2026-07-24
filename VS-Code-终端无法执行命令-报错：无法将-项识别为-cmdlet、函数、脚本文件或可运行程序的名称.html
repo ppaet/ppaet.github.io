@@ -19,23 +19,25 @@
   <meta name="author" content="ppaet">
   <meta name="keywords" content="">
   
-    <meta name="description" content="执行npm install 报错 npm : 无法将“npm”项识别为 cmdlet、函数、脚本文件或可运行程序的名称······解决办法：1、右击VSCode图标，选择以管理员身份运行2、在VSCode终端运行代码get-ExecutionPolicy显示Restricted，表示禁止终端使用命令3、再运行代码set-ExecutionPolicy RemoteSigned4、此时再执行get-">
+    <meta name="description" content="解决 VS Code 终端无法运行 npm、PowerShell 提示无法将 npm 识别为 cmdlet 的问题，通过 ExecutionPolicy 和 RemoteSigned 调整执行策略。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="VS Code 终端无法执行命令, 报错：无法将 项识别为 cmdlet、函数、脚本文件或可运行程序的名称">
+<meta property="og:title" content="VS Code 终端无法运行 npm：PowerShell 执行策略修复方法">
 <meta property="og:url" content="https://ppaet.github.io/VS-Code-%E7%BB%88%E7%AB%AF%E6%97%A0%E6%B3%95%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4-%E6%8A%A5%E9%94%99%EF%BC%9A%E6%97%A0%E6%B3%95%E5%B0%86-%E9%A1%B9%E8%AF%86%E5%88%AB%E4%B8%BA-cmdlet%E3%80%81%E5%87%BD%E6%95%B0%E3%80%81%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E6%88%96%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%90%8D%E7%A7%B0.html">
 <meta property="og:site_name" content="ppaet的个人博客">
-<meta property="og:description" content="执行npm install 报错 npm : 无法将“npm”项识别为 cmdlet、函数、脚本文件或可运行程序的名称······解决办法：1、右击VSCode图标，选择以管理员身份运行2、在VSCode终端运行代码get-ExecutionPolicy显示Restricted，表示禁止终端使用命令3、再运行代码set-ExecutionPolicy RemoteSigned4、此时再执行get-">
+<meta property="og:description" content="解决 VS Code 终端无法运行 npm、PowerShell 提示无法将 npm 识别为 cmdlet 的问题，通过 ExecutionPolicy 和 RemoteSigned 调整执行策略。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-08-14T07:02:36.000Z">
-<meta property="article:modified_time" content="2025-08-14T07:04:36.338Z">
+<meta property="article:modified_time" content="2026-07-24T02:20:48.211Z">
 <meta property="article:author" content="ppaet">
-<meta property="article:tag" content="VS-Code">
-<meta property="article:tag" content="开发">
+<meta property="article:tag" content="VS Code">
+<meta property="article:tag" content="npm">
+<meta property="article:tag" content="PowerShell">
+<meta property="article:tag" content="ExecutionPolicy">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>VS Code 终端无法执行命令, 报错：无法将 项识别为 cmdlet、函数、脚本文件或可运行程序的名称 - ppaet的个人博客</title>
+  <title>VS Code 终端无法运行 npm：PowerShell 执行策略修复方法 - ppaet的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -214,7 +216,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="VS Code 终端无法执行命令, 报错：无法将 项识别为 cmdlet、函数、脚本文件或可运行程序的名称"></span>
+            <span id="subtitle" data-typed-text="VS Code 终端无法运行 npm：PowerShell 执行策略修复方法"></span>
           
         </div>
 
@@ -237,7 +239,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          100 字
+          117 字
         
       </span>
     
@@ -294,12 +296,32 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">VS Code 终端无法执行命令, 报错：无法将 项识别为 cmdlet、函数、脚本文件或可运行程序的名称</h1>
+            <h1 id="seo-header">VS Code 终端无法运行 npm：PowerShell 执行策略修复方法</h1>
             
             
               <div class="markdown-body">
                 
-                <p>执行npm install 报错 npm : 无法将“npm”项识别为 cmdlet、函数、脚本文件或可运行程序的名称······<br>解决办法：<br>1、右击VSCode图标，选择以管理员身份运行<br>2、在VSCode终端运行代码<br>get-ExecutionPolicy<br>显示Restricted，表示禁止终端使用命令<br>3、再运行代码<br>set-ExecutionPolicy RemoteSigned<br>4、此时再执行<br>get-ExecutionPolicy<br>显示RemoteSigned，则表示可以使用终端命令了  </p>
+                <p>执行 <code>npm install</code> 时，出现以下错误：</p>
+<blockquote>
+<p>npm：无法将“npm”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。</p>
+</blockquote>
+<h2 id="解决办法"><a href="#解决办法" class="headerlink" title="解决办法"></a>解决办法</h2><ol>
+<li><p>右击 VS Code 图标，选择“以管理员身份运行”。</p>
+</li>
+<li><p>在 VS Code 终端中查看当前执行策略：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">get-ExecutionPolicy</span><br></code></pre></td></tr></table></figure>
+
+<p>如果显示 <code>Restricted</code>，表示当前执行策略禁止运行脚本。</p>
+</li>
+<li><p>修改执行策略：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">set-ExecutionPolicy</span> RemoteSigned<br></code></pre></td></tr></table></figure>
+</li>
+<li><p>再次查看执行策略：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">get-ExecutionPolicy</span><br></code></pre></td></tr></table></figure>
+
+<p>显示 <code>RemoteSigned</code> 时，表示执行策略已修改。</p>
+</li>
+</ol>
 
                 
               </div>
@@ -321,6 +343,13 @@
   <a href="/categories/%E5%BC%80%E5%8F%91/" class="category-chain-item">开发</a>
   
   
+    <span>></span>
+    
+  <a href="/categories/%E5%BC%80%E5%8F%91/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" class="category-chain-item">开发工具</a>
+  
+  
+
+  
 
       </span>
     
@@ -333,9 +362,13 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/VS-Code/" class="print-no-link">#VS-Code</a>
+        <a href="/tags/VS-Code/" class="print-no-link">#VS Code</a>
       
-        <a href="/tags/%E5%BC%80%E5%8F%91/" class="print-no-link">#开发</a>
+        <a href="/tags/npm/" class="print-no-link">#npm</a>
+      
+        <a href="/tags/PowerShell/" class="print-no-link">#PowerShell</a>
+      
+        <a href="/tags/ExecutionPolicy/" class="print-no-link">#ExecutionPolicy</a>
       
     </div>
   
@@ -347,7 +380,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>VS Code 终端无法执行命令, 报错：无法将 项识别为 cmdlet、函数、脚本文件或可运行程序的名称</div>
+      <div>VS Code 终端无法运行 npm：PowerShell 执行策略修复方法</div>
       <div>https://ppaet.github.io/VS-Code-终端无法执行命令-报错：无法将-项识别为-cmdlet、函数、脚本文件或可运行程序的名称.html</div>
     </div>
     <div class="license-meta">
@@ -392,9 +425,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/spring%E5%85%81%E8%AE%B8cors%E8%B7%A8%E5%9F%9F%E9%85%8D%E7%BD%AE.html" title="spring允许cors跨域配置">
+                      <a href="/spring%E5%85%81%E8%AE%B8cors%E8%B7%A8%E5%9F%9F%E9%85%8D%E7%BD%AE.html" title="Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">spring允许cors跨域配置</span>
+                        <span class="hidden-mobile">Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -402,8 +435,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/GPG-key.html" title="GPG-key">
-                        <span class="hidden-mobile">GPG-key</span>
+                      <a href="/GPG-key.html" title="GPG 公钥下载：密钥指纹、有效期与 Thunderbird 客户端">
+                        <span class="hidden-mobile">GPG 公钥下载：密钥指纹、有效期与 Thunderbird 客户端</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

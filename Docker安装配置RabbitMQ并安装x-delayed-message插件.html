@@ -19,25 +19,26 @@
   <meta name="author" content="ppaet">
   <meta name="keywords" content="">
   
-    <meta name="description" content="镜像版本号带着management字样代表带有网页管理界面拉取最新版镜像   docker pull rabbitmq:4.1.2-management    docker run -d --hostname rabbitmq --name rabbitmq --privileged -v &#x2F;docker-data&#x2F;rabbitmq:&#x2F;var&#x2F;lib&#x2F;rabbitmq -e RABBITMQ_DE">
+    <meta name="description" content="使用 Docker 部署 RabbitMQ 4.1.2 Management，并下载安装 x-delayed-message 插件，实现延迟消息交换机。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Docker安装配置RabbitMQ并安装x-delayed-message插件">
+<meta property="og:title" content="Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件">
 <meta property="og:url" content="https://ppaet.github.io/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html">
 <meta property="og:site_name" content="ppaet的个人博客">
-<meta property="og:description" content="镜像版本号带着management字样代表带有网页管理界面拉取最新版镜像   docker pull rabbitmq:4.1.2-management    docker run -d --hostname rabbitmq --name rabbitmq --privileged -v &#x2F;docker-data&#x2F;rabbitmq:&#x2F;var&#x2F;lib&#x2F;rabbitmq -e RABBITMQ_DE">
+<meta property="og:description" content="使用 Docker 部署 RabbitMQ 4.1.2 Management，并下载安装 x-delayed-message 插件，实现延迟消息交换机。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://ppaet.github.io/image/%E6%96%B0%E5%A2%9Ex-delayed-message%E4%BA%A4%E6%8D%A2%E6%9C%BA.png">
 <meta property="article:published_time" content="2025-08-14T07:46:34.000Z">
-<meta property="article:modified_time" content="2025-08-14T08:02:02.693Z">
+<meta property="article:modified_time" content="2026-07-24T02:20:48.207Z">
 <meta property="article:author" content="ppaet">
-<meta property="article:tag" content="docker">
+<meta property="article:tag" content="Docker">
 <meta property="article:tag" content="RabbitMQ">
+<meta property="article:tag" content="x-delayed-message">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ppaet.github.io/image/%E6%96%B0%E5%A2%9Ex-delayed-message%E4%BA%A4%E6%8D%A2%E6%9C%BA.png">
   
   
   
-  <title>Docker安装配置RabbitMQ并安装x-delayed-message插件 - ppaet的个人博客</title>
+  <title>Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件 - ppaet的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -216,7 +217,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Docker安装配置RabbitMQ并安装x-delayed-message插件"></span>
+            <span id="subtitle" data-typed-text="Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件"></span>
           
         </div>
 
@@ -239,7 +240,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          161 字
+          197 字
         
       </span>
     
@@ -296,32 +297,36 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Docker安装配置RabbitMQ并安装x-delayed-message插件</h1>
+            <h1 id="seo-header">Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件</h1>
             
             
               <div class="markdown-body">
                 
-                <p>镜像版本号带着management字样代表带有网页管理界面<br>拉取最新版镜像  </p>
-<pre><code class="hljs">docker pull rabbitmq:4.1.2-management  
+                <p>镜像版本号中带有 <code>management</code>，表示镜像包含网页管理界面。</p>
+<h2 id="安装-RabbitMQ"><a href="#安装-RabbitMQ" class="headerlink" title="安装 RabbitMQ"></a>安装 RabbitMQ</h2><p>拉取镜像：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker pull rabbitmq:4.1.2-management<br></code></pre></td></tr></table></figure>
 
-docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/rabbitmq:/var/lib/rabbitmq -e RABBITMQ_DEFAULT_USER=admin -e RABBITMQ_DEFAULT_VHOST=my_vhost -e RABBITMQ_DEFAULT_PASS=123456 -p 15672:15672 -p 5672:5672 --restart=always rabbitmq:4.1.2-management  
-</code></pre>
-<p>安装插件<br><a target="_blank" rel="noopener" href="https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases">插件下载仓库</a><br>下载插件  </p>
-<pre><code class="hljs">wget https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases/download/v4.1.0/rabbitmq_delayed_message_exchange-4.1.0.ez  
-</code></pre>
-<p>上传插件到容器  </p>
-<pre><code class="hljs">docker cp rabbitmq_delayed_message_exchange-4.1.0.ez rabbitmq:/plugins
-</code></pre>
-<p>进入容器  </p>
-<pre><code class="hljs">docker exec -it rabbitmq /bin/bash  
-</code></pre>
-<p>启动插件（注意是插件名称，不是插件文件名）  </p>
-<pre><code class="hljs">rabbitmq-plugins enable rabbitmq_delayed_message_exchange
-</code></pre>
-<p>退出容器（ctrl + d）<br>重启容器  </p>
-<pre><code class="hljs">docker restart rabbitmq
-</code></pre>
-<p>在网页管理的exchanges会看到新增的type类型为 x-delayed-message<br>新增交换机<br><img src="/image/%E6%96%B0%E5%A2%9Ex-delayed-message%E4%BA%A4%E6%8D%A2%E6%9C%BA.png" srcset="/img/loading.gif" lazyload alt="新增交换机"></p>
+<p>创建容器：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/rabbitmq:/var/lib/rabbitmq -e RABBITMQ_DEFAULT_USER=admin -e RABBITMQ_DEFAULT_VHOST=my_vhost -e RABBITMQ_DEFAULT_PASS=123456 -p 15672:15672 -p 5672:5672 --restart=always rabbitmq:4.1.2-management<br></code></pre></td></tr></table></figure>
+
+<h2 id="安装延迟消息插件"><a href="#安装延迟消息插件" class="headerlink" title="安装延迟消息插件"></a>安装延迟消息插件</h2><p>插件可以从 <a target="_blank" rel="noopener" href="https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases">rabbitmq-delayed-message-exchange 发布页面</a>下载。</p>
+<p>下载插件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">wget https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases/download/v4.1.0/rabbitmq_delayed_message_exchange-4.1.0.ez<br></code></pre></td></tr></table></figure>
+
+<p>将插件上传到容器：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker <span class="hljs-built_in">cp</span> rabbitmq_delayed_message_exchange-4.1.0.ez rabbitmq:/plugins<br></code></pre></td></tr></table></figure>
+
+<p>进入容器：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker <span class="hljs-built_in">exec</span> -it rabbitmq /bin/bash<br></code></pre></td></tr></table></figure>
+
+<p>启动插件。注意这里使用的是插件名称，而不是插件文件名。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">rabbitmq-plugins <span class="hljs-built_in">enable</span> rabbitmq_delayed_message_exchange<br></code></pre></td></tr></table></figure>
+
+<p>按 <code>Ctrl+D</code> 退出容器，然后重启 RabbitMQ：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker restart rabbitmq<br></code></pre></td></tr></table></figure>
+
+<h2 id="验证插件"><a href="#验证插件" class="headerlink" title="验证插件"></a>验证插件</h2><p>打开 RabbitMQ 网页管理界面，在 Exchanges 页面中可以看到新增的 <code>x-delayed-message</code> 类型。</p>
+<p><img src="/image/%E6%96%B0%E5%A2%9Ex-delayed-message%E4%BA%A4%E6%8D%A2%E6%9C%BA.png" srcset="/img/loading.gif" lazyload alt="新增 x-delayed-message 交换机"></p>
 
                 
               </div>
@@ -343,19 +348,9 @@ docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/r
   <a href="/categories/%E8%BF%90%E7%BB%B4/" class="category-chain-item">运维</a>
   
   
-
-      </span>
-    
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/docker/" class="category-chain-item">docker</a>
-  
-  
     <span>></span>
     
-  <a href="/categories/docker/RabbitMQ/" class="category-chain-item">RabbitMQ</a>
+  <a href="/categories/%E8%BF%90%E7%BB%B4/Docker/" class="category-chain-item">Docker</a>
   
   
 
@@ -372,9 +367,11 @@ docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/r
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/docker/" class="print-no-link">#docker</a>
+        <a href="/tags/Docker/" class="print-no-link">#Docker</a>
       
         <a href="/tags/RabbitMQ/" class="print-no-link">#RabbitMQ</a>
+      
+        <a href="/tags/x-delayed-message/" class="print-no-link">#x-delayed-message</a>
       
     </div>
   
@@ -386,7 +383,7 @@ docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/r
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>Docker安装配置RabbitMQ并安装x-delayed-message插件</div>
+      <div>Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件</div>
       <div>https://ppaet.github.io/Docker安装配置RabbitMQ并安装x-delayed-message插件.html</div>
     </div>
     <div class="license-meta">
@@ -431,9 +428,9 @@ docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/r
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/Mysql%E5%85%B3%E9%97%ADONLY-FULL-GROUP-BY.html" title="Mysql关闭ONLY_FULL_GROUP_BY">
+                      <a href="/Mysql%E5%85%B3%E9%97%ADONLY-FULL-GROUP-BY.html" title="MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Mysql关闭ONLY_FULL_GROUP_BY</span>
+                        <span class="hidden-mobile">MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -441,8 +438,8 @@ docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/r
                   <article class="post-next col-6">
                     
                     
-                      <a href="/spring%E5%85%81%E8%AE%B8cors%E8%B7%A8%E5%9F%9F%E9%85%8D%E7%BD%AE.html" title="spring允许cors跨域配置">
-                        <span class="hidden-mobile">spring允许cors跨域配置</span>
+                      <a href="/spring%E5%85%81%E8%AE%B8cors%E8%B7%A8%E5%9F%9F%E9%85%8D%E7%BD%AE.html" title="Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例">
+                        <span class="hidden-mobile">Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

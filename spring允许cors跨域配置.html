@@ -19,24 +19,24 @@
   <meta name="author" content="ppaet">
   <meta name="keywords" content="">
   
-    <meta name="description" content="创建配置类，要求在spring扫描包路径下   @Configuration public class CorsConfig &#123;      &#x2F;**     * 跨域支持     *&#x2F;     @Bean     public WebMvcConfigurer corsConfigurer() &#123;         return new WebMvcConfigurer() &amp;#1">
+    <meta name="description" content="通过 WebMvcConfigurer 为 Spring MVC 配置 CORS 跨域请求，设置允许的路径、请求方法、来源和凭据，并提供 JavaScript 验证示例。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="spring允许cors跨域配置">
+<meta property="og:title" content="Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例">
 <meta property="og:url" content="https://ppaet.github.io/spring%E5%85%81%E8%AE%B8cors%E8%B7%A8%E5%9F%9F%E9%85%8D%E7%BD%AE.html">
 <meta property="og:site_name" content="ppaet的个人博客">
-<meta property="og:description" content="创建配置类，要求在spring扫描包路径下   @Configuration public class CorsConfig &#123;      &#x2F;**     * 跨域支持     *&#x2F;     @Bean     public WebMvcConfigurer corsConfigurer() &#123;         return new WebMvcConfigurer() &amp;#1">
+<meta property="og:description" content="通过 WebMvcConfigurer 为 Spring MVC 配置 CORS 跨域请求，设置允许的路径、请求方法、来源和凭据，并提供 JavaScript 验证示例。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-08-14T07:05:34.000Z">
-<meta property="article:modified_time" content="2025-08-14T07:12:23.409Z">
+<meta property="article:modified_time" content="2026-07-24T02:20:48.209Z">
 <meta property="article:author" content="ppaet">
-<meta property="article:tag" content="cors">
-<meta property="article:tag" content="spring">
-<meta property="article:tag" content="Java">
+<meta property="article:tag" content="CORS">
+<meta property="article:tag" content="Spring MVC">
+<meta property="article:tag" content="WebMvcConfigurer">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>spring允许cors跨域配置 - ppaet的个人博客</title>
+  <title>Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例 - ppaet的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -215,7 +215,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="spring允许cors跨域配置"></span>
+            <span id="subtitle" data-typed-text="Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例"></span>
           
         </div>
 
@@ -238,7 +238,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          101 字
+          116 字
         
       </span>
     
@@ -295,41 +295,16 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">spring允许cors跨域配置</h1>
+            <h1 id="seo-header">Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例</h1>
             
             
               <div class="markdown-body">
                 
-                <p>创建配置类，要求在spring扫描包路径下  </p>
-<pre><code class="hljs">@Configuration
-public class CorsConfig &#123;
+                <p>创建配置类，并确保该类位于 Spring 的扫描路径下。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Configuration</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">CorsConfig</span> &#123;<br><br>    <span class="hljs-comment">/**</span><br><span class="hljs-comment">        * 跨域支持</span><br><span class="hljs-comment">     */</span><br>    <span class="hljs-meta">@Bean</span><br>    <span class="hljs-keyword">public</span> WebMvcConfigurer <span class="hljs-title function_">corsConfigurer</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebMvcConfigurer</span>() &#123;<br>            <span class="hljs-meta">@Override</span><br>            <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">addCorsMappings</span><span class="hljs-params">(CorsRegistry registry)</span> &#123;<br>                registry.addMapping(<span class="hljs-string">&quot;/**&quot;</span>)<br>                        .allowCredentials(<span class="hljs-literal">true</span>)<br>                        .allowedMethods(<span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;GET&quot;</span>, <span class="hljs-string">&quot;PUT&quot;</span>, <span class="hljs-string">&quot;OPTIONS&quot;</span>, <span class="hljs-string">&quot;DELETE&quot;</span>)<br>                        .allowedOrigins(<span class="hljs-string">&quot;*&quot;</span>);<br>            &#125;<br>        &#125;;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-    /**
-    * 跨域支持
-    */
-    @Bean
-    public WebMvcConfigurer corsConfigurer() &#123;
-        return new WebMvcConfigurer() &#123;
-            @Override
-            public void addCorsMappings(CorsRegistry registry) &#123;
-                registry.addMapping(&quot;/**&quot;)
-                        .allowCredentials(true)
-                        .allowedMethods(&quot;POST&quot;, &quot;GET&quot;, &quot;PUT&quot;, &quot;OPTIONS&quot;, &quot;DELETE&quot;)
-                        .allowedOrigins(&quot;*&quot;);
-            &#125;
-        &#125;;
-    &#125;
-&#125;
-</code></pre>
-<p>浏览器在不同的域名下打开控制台</p>
-<pre><code class="hljs">var xhr = new XMLHttpRequest();
-xhr.open(&#39;GET&#39;, &#39;http://请求url&#39;);
-xhr.send(null);
-xhr.onload = function(e) &#123;
-    var xhr = e.target;
-    console.log(xhr.responseText);
-&#125;
-</code></pre>
+<h2 id="验证跨域请求"><a href="#验证跨域请求" class="headerlink" title="验证跨域请求"></a>验证跨域请求</h2><p>在不同域名的页面中打开浏览器控制台，执行：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-keyword">var</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();<br>xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;GET&#x27;</span>, <span class="hljs-string">&#x27;http://请求url&#x27;</span>);<br>xhr.<span class="hljs-title function_">send</span>(<span class="hljs-literal">null</span>);<br>xhr.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) &#123;<br>    <span class="hljs-keyword">var</span> xhr = e.<span class="hljs-property">target</span>;<br>    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(xhr.<span class="hljs-property">responseText</span>);<br>&#125;;<br></code></pre></td></tr></table></figure>
 
                 
               </div>
@@ -348,12 +323,12 @@ xhr.onload = function(e) &#123;
     
       <span class="category-chain">
         
-  <a href="/categories/Java/" class="category-chain-item">Java</a>
+  <a href="/categories/%E5%BC%80%E5%8F%91/" class="category-chain-item">开发</a>
   
   
     <span>></span>
     
-  <a href="/categories/Java/Spring/" class="category-chain-item">Spring</a>
+  <a href="/categories/%E5%BC%80%E5%8F%91/Java/" class="category-chain-item">Java</a>
   
   
 
@@ -370,11 +345,11 @@ xhr.onload = function(e) &#123;
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/cors/" class="print-no-link">#cors</a>
+        <a href="/tags/CORS/" class="print-no-link">#CORS</a>
       
-        <a href="/tags/spring/" class="print-no-link">#spring</a>
+        <a href="/tags/Spring-MVC/" class="print-no-link">#Spring MVC</a>
       
-        <a href="/tags/Java/" class="print-no-link">#Java</a>
+        <a href="/tags/WebMvcConfigurer/" class="print-no-link">#WebMvcConfigurer</a>
       
     </div>
   
@@ -386,7 +361,7 @@ xhr.onload = function(e) &#123;
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>spring允许cors跨域配置</div>
+      <div>Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例</div>
       <div>https://ppaet.github.io/spring允许cors跨域配置.html</div>
     </div>
     <div class="license-meta">
@@ -431,9 +406,9 @@ xhr.onload = function(e) &#123;
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html" title="Docker安装配置RabbitMQ并安装x-delayed-message插件">
+                      <a href="/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html" title="Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Docker安装配置RabbitMQ并安装x-delayed-message插件</span>
+                        <span class="hidden-mobile">Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -441,8 +416,8 @@ xhr.onload = function(e) &#123;
                   <article class="post-next col-6">
                     
                     
-                      <a href="/VS-Code-%E7%BB%88%E7%AB%AF%E6%97%A0%E6%B3%95%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4-%E6%8A%A5%E9%94%99%EF%BC%9A%E6%97%A0%E6%B3%95%E5%B0%86-%E9%A1%B9%E8%AF%86%E5%88%AB%E4%B8%BA-cmdlet%E3%80%81%E5%87%BD%E6%95%B0%E3%80%81%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E6%88%96%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%90%8D%E7%A7%B0.html" title="VS Code 终端无法执行命令, 报错：无法将 项识别为 cmdlet、函数、脚本文件或可运行程序的名称">
-                        <span class="hidden-mobile">VS Code 终端无法执行命令, 报错：无法将 项识别为 cmdlet、函数、脚本文件或可运行程序的名称</span>
+                      <a href="/VS-Code-%E7%BB%88%E7%AB%AF%E6%97%A0%E6%B3%95%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4-%E6%8A%A5%E9%94%99%EF%BC%9A%E6%97%A0%E6%B3%95%E5%B0%86-%E9%A1%B9%E8%AF%86%E5%88%AB%E4%B8%BA-cmdlet%E3%80%81%E5%87%BD%E6%95%B0%E3%80%81%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E6%88%96%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%90%8D%E7%A7%B0.html" title="VS Code 终端无法运行 npm：PowerShell 执行策略修复方法">
+                        <span class="hidden-mobile">VS Code 终端无法运行 npm：PowerShell 执行策略修复方法</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

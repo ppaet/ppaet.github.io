@@ -19,23 +19,24 @@
   <meta name="author" content="ppaet">
   <meta name="keywords" content="">
   
-    <meta name="description" content="docker安装redis:6.2.14   拉取redis镜像docker pull redis:6.2.14   创建挂载目录sudo mkdir &#x2F;docker-data&#x2F;redis   下载redis.conf文件cd &#x2F;docker-data&#x2F;redissudo wget https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;redi">
+    <meta name="description" content="使用 Docker 安装 Redis 6.2.14，下载并挂载 redis.conf，设置访问密码、远程连接和 AOF 持久化。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="docker安装redis:6.2.14">
+<meta property="og:title" content="Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化">
 <meta property="og:url" content="https://ppaet.github.io/docker%E5%AE%89%E8%A3%85redis-6-2-14.html">
 <meta property="og:site_name" content="ppaet的个人博客">
-<meta property="og:description" content="docker安装redis:6.2.14   拉取redis镜像docker pull redis:6.2.14   创建挂载目录sudo mkdir &#x2F;docker-data&#x2F;redis   下载redis.conf文件cd &#x2F;docker-data&#x2F;redissudo wget https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;redi">
+<meta property="og:description" content="使用 Docker 安装 Redis 6.2.14，下载并挂载 redis.conf，设置访问密码、远程连接和 AOF 持久化。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-08-11T07:20:50.000Z">
-<meta property="article:modified_time" content="2025-08-12T07:22:58.401Z">
+<meta property="article:modified_time" content="2026-07-24T02:20:48.206Z">
 <meta property="article:author" content="ppaet">
-<meta property="article:tag" content="redis">
-<meta property="article:tag" content="docker">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="Redis">
+<meta property="article:tag" content="AOF">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>docker安装redis:6.2.14 - ppaet的个人博客</title>
+  <title>Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化 - ppaet的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -214,7 +215,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="docker安装redis:6.2.14"></span>
+            <span id="subtitle" data-typed-text="Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化"></span>
           
         </div>
 
@@ -237,7 +238,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          291 字
+          262 字
         
       </span>
     
@@ -294,20 +295,36 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">docker安装redis:6.2.14</h1>
+            <h1 id="seo-header">Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化</h1>
             
             
               <div class="markdown-body">
                 
-                <p>docker安装redis:6.2.14  </p>
-<h1 id="拉取redis镜像"><a href="#拉取redis镜像" class="headerlink" title="拉取redis镜像"></a>拉取redis镜像</h1><p>docker pull redis:6.2.14  </p>
-<h1 id="创建挂载目录"><a href="#创建挂载目录" class="headerlink" title="创建挂载目录"></a>创建挂载目录</h1><p>sudo mkdir &#x2F;docker-data&#x2F;redis  </p>
-<h1 id="下载redis-conf文件"><a href="#下载redis-conf文件" class="headerlink" title="下载redis.conf文件"></a>下载redis.conf文件</h1><p>cd &#x2F;docker-data&#x2F;redis<br>sudo wget <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/redis/redis/6.2.14/redis.conf">https://raw.githubusercontent.com/redis/redis/6.2.14/redis.conf</a></p>
-<h1 id="权限"><a href="#权限" class="headerlink" title="权限"></a>权限</h1><p>chmod 777 redis.conf  </p>
-<h1 id="修改默认配置信息"><a href="#修改默认配置信息" class="headerlink" title="修改默认配置信息"></a>修改默认配置信息</h1><p>sudo vi &#x2F;docker-data&#x2F;redis&#x2F;redis.conf<br>bind 127.0.0.1 # 这行要注释掉，解除本地连接限制<br>protected-mode no # 默认yes，如果设置为yes，则只允许在本机的回环连接，其他机器无法连接。<br>daemonize no # 默认no 为不守护进程模式，docker部署不需要改为yes，docker run -d本身就是后台启动，不然会冲突<br>requirepass 123456 # 设置密码<br>appendonly yes # 持久化  </p>
-<h1 id="docker启动redis"><a href="#docker启动redis" class="headerlink" title="docker启动redis"></a>docker启动redis</h1><p>docker run –name redis \<br>-p 6379:6379 \<br>-v &#x2F;docker-data&#x2F;redis&#x2F;redis.conf:&#x2F;etc&#x2F;redis&#x2F;redis.conf \<br>-v &#x2F;docker-data&#x2F;redis:&#x2F;data \<br>-d redis:6.2.14 redis-server &#x2F;etc&#x2F;redis&#x2F;redis.conf –appendonly yes  </p>
-<h2 id="说明"><a href="#说明" class="headerlink" title="说明"></a>说明</h2><p>-p 6379:6379：端口映射，前面是宿主机，后面是容器。<br>–name redis：指定该容器名称。<br>-v 挂载文件或目录：前面是宿主机，后面是容器。<br>-d redis redis-server &#x2F;etc&#x2F;redis&#x2F;redis.conf：表示后台启动redis，以配置文件启动redis，加载容器内的conf文件。<br>appendonly yes：开启redis 持久化。  </p>
-<h1 id="查看运行状态"><a href="#查看运行状态" class="headerlink" title="查看运行状态"></a>查看运行状态</h1><p>docker logs redis  </p>
+                <p>使用 Docker 安装 Redis 6.2.14。</p>
+<h2 id="拉取-Redis-镜像"><a href="#拉取-Redis-镜像" class="headerlink" title="拉取 Redis 镜像"></a>拉取 Redis 镜像</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker pull redis:6.2.14  <br></code></pre></td></tr></table></figure>
+
+<h2 id="创建挂载目录"><a href="#创建挂载目录" class="headerlink" title="创建挂载目录"></a>创建挂载目录</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">mkdir</span> /docker-data/redis  <br></code></pre></td></tr></table></figure>
+
+<h2 id="下载-redis-conf"><a href="#下载-redis-conf" class="headerlink" title="下载 redis.conf"></a>下载 redis.conf</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /docker-data/redis<br><span class="hljs-built_in">sudo</span> wget https://raw.githubusercontent.com/redis/redis/6.2.14/redis.conf<br></code></pre></td></tr></table></figure>
+
+<h2 id="设置权限"><a href="#设置权限" class="headerlink" title="设置权限"></a>设置权限</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">chmod</span> 777 redis.conf  <br></code></pre></td></tr></table></figure>
+
+<h2 id="修改默认配置"><a href="#修改默认配置" class="headerlink" title="修改默认配置"></a>修改默认配置</h2><p>编辑配置文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> vi /docker-data/redis/redis.conf<br></code></pre></td></tr></table></figure>
+
+<p>修改以下配置：</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-comment"># bind 127.0.0.1 # 注释此行，解除本地连接限制</span><br>protected-mode no <span class="hljs-comment"># 默认值为 yes；设为 yes 时，仅允许本机回环连接</span><br>daemonize no <span class="hljs-comment"># Docker 已通过 docker run -d 在后台运行，无需启用守护进程</span><br>requirepass 123456 <span class="hljs-comment"># 设置密码</span><br>appendonly yes <span class="hljs-comment"># 开启持久化</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="启动-Redis"><a href="#启动-Redis" class="headerlink" title="启动 Redis"></a>启动 Redis</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run --name redis \<br>  -p 6379:6379 \<br>  -v /docker-data/redis/redis.conf:/etc/redis/redis.conf \<br>  -v /docker-data/redis:/data \<br>  -d redis:6.2.14 redis-server /etc/redis/redis.conf --appendonly <span class="hljs-built_in">yes</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="参数说明"><a href="#参数说明" class="headerlink" title="参数说明"></a>参数说明</h2><ul>
+<li><code>-p 6379:6379</code>：端口映射，前面是宿主机端口，后面是容器端口。</li>
+<li><code>--name redis</code>：指定容器名称。</li>
+<li><code>-v</code>：挂载文件或目录，前面是宿主机路径，后面是容器路径。</li>
+<li><code>-d redis:6.2.14 redis-server /etc/redis/redis.conf</code>：在后台启动 Redis，并加载容器内的配置文件。</li>
+<li><code>--appendonly yes</code>：开启 Redis 持久化。</li>
+</ul>
+<h2 id="查看运行状态"><a href="#查看运行状态" class="headerlink" title="查看运行状态"></a>查看运行状态</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker logs redis<br></code></pre></td></tr></table></figure>
 
                 
               </div>
@@ -329,19 +346,9 @@
   <a href="/categories/%E8%BF%90%E7%BB%B4/" class="category-chain-item">运维</a>
   
   
-
-      </span>
-    
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/docker/" class="category-chain-item">docker</a>
-  
-  
     <span>></span>
     
-  <a href="/categories/docker/redis/" class="category-chain-item">redis</a>
+  <a href="/categories/%E8%BF%90%E7%BB%B4/Docker/" class="category-chain-item">Docker</a>
   
   
 
@@ -358,9 +365,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/redis/" class="print-no-link">#redis</a>
+        <a href="/tags/Docker/" class="print-no-link">#Docker</a>
       
-        <a href="/tags/docker/" class="print-no-link">#docker</a>
+        <a href="/tags/Redis/" class="print-no-link">#Redis</a>
+      
+        <a href="/tags/AOF/" class="print-no-link">#AOF</a>
       
     </div>
   
@@ -372,7 +381,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>docker安装redis:6.2.14</div>
+      <div>Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化</div>
       <div>https://ppaet.github.io/docker安装redis-6-2-14.html</div>
     </div>
     <div class="license-meta">
@@ -417,9 +426,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/Ubuntu-%E5%AE%89%E8%A3%85-Docker.html" title="Ubuntu 安装 Docker">
+                      <a href="/Ubuntu-%E5%AE%89%E8%A3%85-Docker.html" title="Ubuntu 安装 Docker Engine：配置官方 Apt 存储库">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Ubuntu 安装 Docker</span>
+                        <span class="hidden-mobile">Ubuntu 安装 Docker Engine：配置官方 Apt 存储库</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -427,8 +436,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/docker%E5%AE%89%E8%A3%85nginx.html" title="docker安装nginx">
-                        <span class="hidden-mobile">docker安装nginx</span>
+                      <a href="/docker%E5%AE%89%E8%A3%85nginx.html" title="Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录">
+                        <span class="hidden-mobile">Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

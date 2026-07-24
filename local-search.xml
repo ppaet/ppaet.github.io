@@ -4,38 +4,60 @@
   
   
   <entry>
-    <title>Docker安装ElasticSearch</title>
+    <title>Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码</title>
     <link href="/Docker%E5%AE%89%E8%A3%85ElasticSearch.html"/>
     <url>/Docker%E5%AE%89%E8%A3%85ElasticSearch.html</url>
     
-    <content type="html"><![CDATA[<p>拉取ES镜像  </p><pre><code class="hljs">docker pull elasticsearch:9.2.1  </code></pre><p>安装临时ES容器，用于拷贝挂载文件  </p><pre><code class="hljs">docker run --name es -d -e ES_JAVA_OPTS=&quot;-Xms512m -Xmx512m&quot; -e &quot;discovery.type=single-node&quot; -p 9200:9200 -p 9300:9300 elasticsearch:9.2.1  </code></pre><p>拷贝挂载目录下的文件  </p><pre><code class="hljs">docker cp -a es:/usr/share/elasticsearch/config/ /docker-data/elasticsearch  docker cp -a es:/usr/share/elasticsearch/data/ /docker-data/elasticsearch  docker cp -a es:/usr/share/elasticsearch/logs/ /docker-data/elasticsearch  docker cp -a es:/usr/share/elasticsearch/plugins/ /docker-data/elasticsearch  </code></pre><p>停止es服务，并删除临时容器  </p><pre><code class="hljs">docker stop es  docker rm es  </code></pre><p>编辑配置文件  </p><pre><code class="hljs">vi /docker-data/elasticsearch/config/elasticsearch.yml</code></pre><p>添加  </p><pre><code class="hljs">http.cors.enabled: true  http.cors.allow-origin: &quot;*&quot;  http.cors.allow-headers: Authorization,X-Requested-With,Content-Length,Content-Type  </code></pre><p>修改 </p><pre><code class="hljs">xpack.security.http.ssl:    enabled: false    keystore.path: certs/http.p12  </code></pre><p>创建正式es容器  </p><pre><code class="hljs">docker run -p 9200:9200 -p 9300:9300 \  --privileged=true --name es \  -e &quot;discovery.type=single-node&quot; \  -e ES_JAVA_OPTS=&quot;-Xms256m -Xmx256m&quot; \  -v /docker-data/elasticsearch/plugins:/usr/share/elasticsearch/plugins \  -v /docker-data/elasticsearch/data:/usr/share/elasticsearch/data \  -v /docker-data/elasticsearch/logs:/usr/share/elasticsearch/logs \  -v /docker-data/elasticsearch/config:/usr/share/elasticsearch/config \  -d elasticsearch:9.2.1  </code></pre><p>设置用户名和密码<br>进入容器  </p><pre><code class="hljs">docker exec -it es /bin/bash  </code></pre><p>执行命令输入y开始设置密码，建议六个密码设置成一样的  </p><pre><code class="hljs">bin/elasticsearch-setup-passwords interactive  </code></pre><p>退出容器  </p><pre><code class="hljs">exit</code></pre><p>重启容器  </p><pre><code class="hljs">docker restart es  </code></pre>]]></content>
+    <content type="html"><![CDATA[<h2 id="拉取-ElasticSearch-镜像"><a href="#拉取-ElasticSearch-镜像" class="headerlink" title="拉取 ElasticSearch 镜像"></a>拉取 ElasticSearch 镜像</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker pull elasticsearch:9.2.1<br></code></pre></td></tr></table></figure><h2 id="准备挂载文件"><a href="#准备挂载文件" class="headerlink" title="准备挂载文件"></a>准备挂载文件</h2><p>安装临时 ElasticSearch 容器，用于拷贝挂载文件：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run --name es -d -e ES_JAVA_OPTS=<span class="hljs-string">&quot;-Xms512m -Xmx512m&quot;</span> -e <span class="hljs-string">&quot;discovery.type=single-node&quot;</span> -p 9200:9200 -p 9300:9300 elasticsearch:9.2.1<br></code></pre></td></tr></table></figure><p>拷贝需要挂载的目录：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker <span class="hljs-built_in">cp</span> -a es:/usr/share/elasticsearch/config/ /docker-data/elasticsearch<br>docker <span class="hljs-built_in">cp</span> -a es:/usr/share/elasticsearch/data/ /docker-data/elasticsearch<br>docker <span class="hljs-built_in">cp</span> -a es:/usr/share/elasticsearch/logs/ /docker-data/elasticsearch<br>docker <span class="hljs-built_in">cp</span> -a es:/usr/share/elasticsearch/plugins/ /docker-data/elasticsearch<br></code></pre></td></tr></table></figure><p>停止并删除临时容器：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker stop es<br>docker <span class="hljs-built_in">rm</span> es<br></code></pre></td></tr></table></figure><h2 id="修改配置"><a href="#修改配置" class="headerlink" title="修改配置"></a>修改配置</h2><p>编辑配置文件：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">vi /docker-data/elasticsearch/config/elasticsearch.yml<br></code></pre></td></tr></table></figure><p>添加 CORS 配置：</p><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">http.cors.enabled:</span> <span class="hljs-literal">true</span><br><span class="hljs-attr">http.cors.allow-origin:</span> <span class="hljs-string">&quot;*&quot;</span><br><span class="hljs-attr">http.cors.allow-headers:</span> <span class="hljs-string">Authorization,X-Requested-With,Content-Length,Content-Type</span><br></code></pre></td></tr></table></figure><p>修改 SSL 配置：</p><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">xpack.security.http.ssl:</span><br>  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">false</span><br>  <span class="hljs-attr">keystore.path:</span> <span class="hljs-string">certs/http.p12</span><br></code></pre></td></tr></table></figure><h2 id="创建正式容器"><a href="#创建正式容器" class="headerlink" title="创建正式容器"></a>创建正式容器</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -p 9200:9200 -p 9300:9300 \<br>  --privileged=<span class="hljs-literal">true</span> --name es \<br>  -e <span class="hljs-string">&quot;discovery.type=single-node&quot;</span> \<br>  -e ES_JAVA_OPTS=<span class="hljs-string">&quot;-Xms256m -Xmx256m&quot;</span> \<br>  -v /docker-data/elasticsearch/plugins:/usr/share/elasticsearch/plugins \<br>  -v /docker-data/elasticsearch/data:/usr/share/elasticsearch/data \<br>  -v /docker-data/elasticsearch/logs:/usr/share/elasticsearch/logs \<br>  -v /docker-data/elasticsearch/config:/usr/share/elasticsearch/config \<br>  -d elasticsearch:9.2.1<br></code></pre></td></tr></table></figure><h2 id="设置用户名和密码"><a href="#设置用户名和密码" class="headerlink" title="设置用户名和密码"></a>设置用户名和密码</h2><p>进入容器：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker <span class="hljs-built_in">exec</span> -it es /bin/bash<br></code></pre></td></tr></table></figure><p>执行命令，输入 <code>y</code> 开始设置密码：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">bin/elasticsearch-setup-passwords interactive<br></code></pre></td></tr></table></figure><p>退出容器：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">exit</span><br></code></pre></td></tr></table></figure><p>重启容器：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker restart es<br></code></pre></td></tr></table></figure>]]></content>
     
     
+    <categories>
+      
+      <category>运维</category>
+      
+      <category>Docker</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>Elasticsearch</tag>
+      
+      <tag>Docker</tag>
+      
+      <tag>CORS</tag>
+      
+    </tags>
     
   </entry>
   
   
   
   <entry>
-    <title>Mysql关闭ONLY_FULL_GROUP_BY</title>
+    <title>MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法</title>
     <link href="/Mysql%E5%85%B3%E9%97%ADONLY-FULL-GROUP-BY.html"/>
     <url>/Mysql%E5%85%B3%E9%97%ADONLY-FULL-GROUP-BY.html</url>
     
-    <content type="html"><![CDATA[<p>Mysql禁用ONLY_FULL_GROUP_BY<br>首先找到mysql配置文件位置<br>  <code>mysql --help</code><br>输出中有类似:<br><code>Default options are read from the following files in the given order:</code><br><code>/etc/my.cnf /etc/mysql/my.cnf /usr/etc/my.cnf ~/.my.cnf</code>  </p><p>在<code>/etc/my.cnf /etc/mysql/my.cnf /usr/etc/my.cnf ~/.my.cnf</code>任意文件的<code>[mysqld]</code>下添加以下配置即可  </p><h2 id="mysql5-7"><a href="#mysql5-7" class="headerlink" title="mysql5.7"></a>mysql5.7</h2><p><code>sql_mode=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION</code>  </p><h2 id="mysql8"><a href="#mysql8" class="headerlink" title="mysql8"></a>mysql8</h2><p><code>sql_mode=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION</code>  </p><h1 id=""><a href="#" class="headerlink" title=""></a></h1><p>重启mysql<br><code>systemctl restart mysql</code>  </p><p>查看是否生效<br><code>SELECT @@sql_mode;</code>  </p><p>输出中不再包含<code>ONLY_FULL_GROUP_BY</code>  </p>]]></content>
+    <content type="html"><![CDATA[<h2 id="查找-MySQL-配置文件"><a href="#查找-MySQL-配置文件" class="headerlink" title="查找 MySQL 配置文件"></a>查找 MySQL 配置文件</h2><p>首先执行：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">mysql --<span class="hljs-built_in">help</span><br></code></pre></td></tr></table></figure><p>输出中会包含类似内容：</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">Default options are read from the following files in the given order:<br>/etc/my.cnf /etc/mysql/my.cnf /usr/etc/my.cnf ~/.my.cnf<br></code></pre></td></tr></table></figure><p>在其中任意一个配置文件的 <code>[mysqld]</code> 节点下添加对应版本的配置。</p><h2 id="MySQL-5-7"><a href="#MySQL-5-7" class="headerlink" title="MySQL 5.7"></a>MySQL 5.7</h2><figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">sql_mode</span>=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION<br></code></pre></td></tr></table></figure><h2 id="MySQL-8"><a href="#MySQL-8" class="headerlink" title="MySQL 8"></a>MySQL 8</h2><figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">sql_mode</span>=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION<br></code></pre></td></tr></table></figure><h2 id="重启并验证"><a href="#重启并验证" class="headerlink" title="重启并验证"></a>重启并验证</h2><p>重启 MySQL：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">systemctl restart mysql<br></code></pre></td></tr></table></figure><p>查看配置是否生效：</p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">SELECT</span> @<span class="hljs-variable">@sql_mode</span>;<br></code></pre></td></tr></table></figure><p>如果输出中不再包含 <code>ONLY_FULL_GROUP_BY</code>，说明配置已经生效。</p>]]></content>
     
     
     <categories>
       
       <category>运维</category>
       
-      <category>mysql</category>
+      <category>数据库</category>
       
     </categories>
     
     
     <tags>
       
-      <tag>mysql</tag>
+      <tag>MySQL</tag>
+      
+      <tag>ONLY_FULL_GROUP_BY</tag>
+      
+      <tag>sql_mode</tag>
       
     </tags>
     
@@ -44,30 +66,30 @@
   
   
   <entry>
-    <title>Docker安装配置RabbitMQ并安装x-delayed-message插件</title>
+    <title>Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件</title>
     <link href="/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html"/>
     <url>/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html</url>
     
-    <content type="html"><![CDATA[<p>镜像版本号带着management字样代表带有网页管理界面<br>拉取最新版镜像  </p><pre><code class="hljs">docker pull rabbitmq:4.1.2-management  docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/rabbitmq:/var/lib/rabbitmq -e RABBITMQ_DEFAULT_USER=admin -e RABBITMQ_DEFAULT_VHOST=my_vhost -e RABBITMQ_DEFAULT_PASS=123456 -p 15672:15672 -p 5672:5672 --restart=always rabbitmq:4.1.2-management  </code></pre><p>安装插件<br><a href="https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases">插件下载仓库</a><br>下载插件  </p><pre><code class="hljs">wget https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases/download/v4.1.0/rabbitmq_delayed_message_exchange-4.1.0.ez  </code></pre><p>上传插件到容器  </p><pre><code class="hljs">docker cp rabbitmq_delayed_message_exchange-4.1.0.ez rabbitmq:/plugins</code></pre><p>进入容器  </p><pre><code class="hljs">docker exec -it rabbitmq /bin/bash  </code></pre><p>启动插件（注意是插件名称，不是插件文件名）  </p><pre><code class="hljs">rabbitmq-plugins enable rabbitmq_delayed_message_exchange</code></pre><p>退出容器（ctrl + d）<br>重启容器  </p><pre><code class="hljs">docker restart rabbitmq</code></pre><p>在网页管理的exchanges会看到新增的type类型为 x-delayed-message<br>新增交换机<br><img src="/image/%E6%96%B0%E5%A2%9Ex-delayed-message%E4%BA%A4%E6%8D%A2%E6%9C%BA.png" alt="新增交换机"></p>]]></content>
+    <content type="html"><![CDATA[<p>镜像版本号中带有 <code>management</code>，表示镜像包含网页管理界面。</p><h2 id="安装-RabbitMQ"><a href="#安装-RabbitMQ" class="headerlink" title="安装 RabbitMQ"></a>安装 RabbitMQ</h2><p>拉取镜像：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker pull rabbitmq:4.1.2-management<br></code></pre></td></tr></table></figure><p>创建容器：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -d --hostname rabbitmq --name rabbitmq --privileged -v /docker-data/rabbitmq:/var/lib/rabbitmq -e RABBITMQ_DEFAULT_USER=admin -e RABBITMQ_DEFAULT_VHOST=my_vhost -e RABBITMQ_DEFAULT_PASS=123456 -p 15672:15672 -p 5672:5672 --restart=always rabbitmq:4.1.2-management<br></code></pre></td></tr></table></figure><h2 id="安装延迟消息插件"><a href="#安装延迟消息插件" class="headerlink" title="安装延迟消息插件"></a>安装延迟消息插件</h2><p>插件可以从 <a href="https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases">rabbitmq-delayed-message-exchange 发布页面</a>下载。</p><p>下载插件：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">wget https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/releases/download/v4.1.0/rabbitmq_delayed_message_exchange-4.1.0.ez<br></code></pre></td></tr></table></figure><p>将插件上传到容器：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker <span class="hljs-built_in">cp</span> rabbitmq_delayed_message_exchange-4.1.0.ez rabbitmq:/plugins<br></code></pre></td></tr></table></figure><p>进入容器：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker <span class="hljs-built_in">exec</span> -it rabbitmq /bin/bash<br></code></pre></td></tr></table></figure><p>启动插件。注意这里使用的是插件名称，而不是插件文件名。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">rabbitmq-plugins <span class="hljs-built_in">enable</span> rabbitmq_delayed_message_exchange<br></code></pre></td></tr></table></figure><p>按 <code>Ctrl+D</code> 退出容器，然后重启 RabbitMQ：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker restart rabbitmq<br></code></pre></td></tr></table></figure><h2 id="验证插件"><a href="#验证插件" class="headerlink" title="验证插件"></a>验证插件</h2><p>打开 RabbitMQ 网页管理界面，在 Exchanges 页面中可以看到新增的 <code>x-delayed-message</code> 类型。</p><p><img src="/image/%E6%96%B0%E5%A2%9Ex-delayed-message%E4%BA%A4%E6%8D%A2%E6%9C%BA.png" alt="新增 x-delayed-message 交换机"></p>]]></content>
     
     
     <categories>
       
       <category>运维</category>
       
-      <category>docker</category>
-      
-      <category>RabbitMQ</category>
+      <category>Docker</category>
       
     </categories>
     
     
     <tags>
       
-      <tag>docker</tag>
+      <tag>Docker</tag>
       
       <tag>RabbitMQ</tag>
       
+      <tag>x-delayed-message</tag>
+      
     </tags>
     
   </entry>
@@ -75,56 +97,29 @@
   
   
   <entry>
-    <title>spring允许cors跨域配置</title>
+    <title>Spring MVC 配置 CORS 跨域：WebMvcConfigurer 示例</title>
     <link href="/spring%E5%85%81%E8%AE%B8cors%E8%B7%A8%E5%9F%9F%E9%85%8D%E7%BD%AE.html"/>
     <url>/spring%E5%85%81%E8%AE%B8cors%E8%B7%A8%E5%9F%9F%E9%85%8D%E7%BD%AE.html</url>
     
-    <content type="html"><![CDATA[<p>创建配置类，要求在spring扫描包路径下  </p><pre><code class="hljs">@Configurationpublic class CorsConfig &#123;    /**    * 跨域支持    */    @Bean    public WebMvcConfigurer corsConfigurer() &#123;        return new WebMvcConfigurer() &#123;            @Override            public void addCorsMappings(CorsRegistry registry) &#123;                registry.addMapping(&quot;/**&quot;)                        .allowCredentials(true)                        .allowedMethods(&quot;POST&quot;, &quot;GET&quot;, &quot;PUT&quot;, &quot;OPTIONS&quot;, &quot;DELETE&quot;)                        .allowedOrigins(&quot;*&quot;);            &#125;        &#125;;    &#125;&#125;</code></pre><p>浏览器在不同的域名下打开控制台</p><pre><code class="hljs">var xhr = new XMLHttpRequest();xhr.open(&#39;GET&#39;, &#39;http://请求url&#39;);xhr.send(null);xhr.onload = function(e) &#123;    var xhr = e.target;    console.log(xhr.responseText);&#125;</code></pre>]]></content>
-    
-    
-    <categories>
-      
-      <category>Java</category>
-      
-      <category>Spring</category>
-      
-    </categories>
-    
-    
-    <tags>
-      
-      <tag>cors</tag>
-      
-      <tag>spring</tag>
-      
-      <tag>Java</tag>
-      
-    </tags>
-    
-  </entry>
-  
-  
-  
-  <entry>
-    <title>VS Code 终端无法执行命令, 报错：无法将 项识别为 cmdlet、函数、脚本文件或可运行程序的名称</title>
-    <link href="/VS-Code-%E7%BB%88%E7%AB%AF%E6%97%A0%E6%B3%95%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4-%E6%8A%A5%E9%94%99%EF%BC%9A%E6%97%A0%E6%B3%95%E5%B0%86-%E9%A1%B9%E8%AF%86%E5%88%AB%E4%B8%BA-cmdlet%E3%80%81%E5%87%BD%E6%95%B0%E3%80%81%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E6%88%96%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%90%8D%E7%A7%B0.html"/>
-    <url>/VS-Code-%E7%BB%88%E7%AB%AF%E6%97%A0%E6%B3%95%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4-%E6%8A%A5%E9%94%99%EF%BC%9A%E6%97%A0%E6%B3%95%E5%B0%86-%E9%A1%B9%E8%AF%86%E5%88%AB%E4%B8%BA-cmdlet%E3%80%81%E5%87%BD%E6%95%B0%E3%80%81%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E6%88%96%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%90%8D%E7%A7%B0.html</url>
-    
-    <content type="html"><![CDATA[<p>执行npm install 报错 npm : 无法将“npm”项识别为 cmdlet、函数、脚本文件或可运行程序的名称······<br>解决办法：<br>1、右击VSCode图标，选择以管理员身份运行<br>2、在VSCode终端运行代码<br>get-ExecutionPolicy<br>显示Restricted，表示禁止终端使用命令<br>3、再运行代码<br>set-ExecutionPolicy RemoteSigned<br>4、此时再执行<br>get-ExecutionPolicy<br>显示RemoteSigned，则表示可以使用终端命令了  </p>]]></content>
+    <content type="html"><![CDATA[<p>创建配置类，并确保该类位于 Spring 的扫描路径下。</p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Configuration</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">CorsConfig</span> &#123;<br><br>    <span class="hljs-comment">/**</span><br><span class="hljs-comment">        * 跨域支持</span><br><span class="hljs-comment">     */</span><br>    <span class="hljs-meta">@Bean</span><br>    <span class="hljs-keyword">public</span> WebMvcConfigurer <span class="hljs-title function_">corsConfigurer</span><span class="hljs-params">()</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebMvcConfigurer</span>() &#123;<br>            <span class="hljs-meta">@Override</span><br>            <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">addCorsMappings</span><span class="hljs-params">(CorsRegistry registry)</span> &#123;<br>                registry.addMapping(<span class="hljs-string">&quot;/**&quot;</span>)<br>                        .allowCredentials(<span class="hljs-literal">true</span>)<br>                        .allowedMethods(<span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;GET&quot;</span>, <span class="hljs-string">&quot;PUT&quot;</span>, <span class="hljs-string">&quot;OPTIONS&quot;</span>, <span class="hljs-string">&quot;DELETE&quot;</span>)<br>                        .allowedOrigins(<span class="hljs-string">&quot;*&quot;</span>);<br>            &#125;<br>        &#125;;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure><h2 id="验证跨域请求"><a href="#验证跨域请求" class="headerlink" title="验证跨域请求"></a>验证跨域请求</h2><p>在不同域名的页面中打开浏览器控制台，执行：</p><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs javascript"><span class="hljs-keyword">var</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();<br>xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;GET&#x27;</span>, <span class="hljs-string">&#x27;http://请求url&#x27;</span>);<br>xhr.<span class="hljs-title function_">send</span>(<span class="hljs-literal">null</span>);<br>xhr.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) &#123;<br>    <span class="hljs-keyword">var</span> xhr = e.<span class="hljs-property">target</span>;<br>    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(xhr.<span class="hljs-property">responseText</span>);<br>&#125;;<br></code></pre></td></tr></table></figure>]]></content>
     
     
     <categories>
       
       <category>开发</category>
       
+      <category>Java</category>
+      
     </categories>
     
     
     <tags>
       
-      <tag>VS-Code</tag>
+      <tag>CORS</tag>
       
-      <tag>开发</tag>
+      <tag>Spring MVC</tag>
+      
+      <tag>WebMvcConfigurer</tag>
       
     </tags>
     
@@ -133,23 +128,62 @@
   
   
   <entry>
-    <title>GPG-key</title>
+    <title>VS Code 终端无法运行 npm：PowerShell 执行策略修复方法</title>
+    <link href="/VS-Code-%E7%BB%88%E7%AB%AF%E6%97%A0%E6%B3%95%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4-%E6%8A%A5%E9%94%99%EF%BC%9A%E6%97%A0%E6%B3%95%E5%B0%86-%E9%A1%B9%E8%AF%86%E5%88%AB%E4%B8%BA-cmdlet%E3%80%81%E5%87%BD%E6%95%B0%E3%80%81%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E6%88%96%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%90%8D%E7%A7%B0.html"/>
+    <url>/VS-Code-%E7%BB%88%E7%AB%AF%E6%97%A0%E6%B3%95%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4-%E6%8A%A5%E9%94%99%EF%BC%9A%E6%97%A0%E6%B3%95%E5%B0%86-%E9%A1%B9%E8%AF%86%E5%88%AB%E4%B8%BA-cmdlet%E3%80%81%E5%87%BD%E6%95%B0%E3%80%81%E8%84%9A%E6%9C%AC%E6%96%87%E4%BB%B6%E6%88%96%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%90%8D%E7%A7%B0.html</url>
+    
+    <content type="html"><![CDATA[<p>执行 <code>npm install</code> 时，出现以下错误：</p><blockquote><p>npm：无法将“npm”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。</p></blockquote><h2 id="解决办法"><a href="#解决办法" class="headerlink" title="解决办法"></a>解决办法</h2><ol><li><p>右击 VS Code 图标，选择“以管理员身份运行”。</p></li><li><p>在 VS Code 终端中查看当前执行策略：</p><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">get-ExecutionPolicy</span><br></code></pre></td></tr></table></figure><p>如果显示 <code>Restricted</code>，表示当前执行策略禁止运行脚本。</p></li><li><p>修改执行策略：</p><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">set-ExecutionPolicy</span> RemoteSigned<br></code></pre></td></tr></table></figure></li><li><p>再次查看执行策略：</p><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">get-ExecutionPolicy</span><br></code></pre></td></tr></table></figure><p>显示 <code>RemoteSigned</code> 时，表示执行策略已修改。</p></li></ol>]]></content>
+    
+    
+    <categories>
+      
+      <category>开发</category>
+      
+      <category>开发工具</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>VS Code</tag>
+      
+      <tag>npm</tag>
+      
+      <tag>PowerShell</tag>
+      
+      <tag>ExecutionPolicy</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>GPG 公钥下载：密钥指纹、有效期与 Thunderbird 客户端</title>
     <link href="/GPG-key.html"/>
     <url>/GPG-key.html</url>
     
-    <content type="html"><![CDATA[<p>GPG-key  </p><p><code>-----BEGIN PGP MESSAGE-----</code></p><p><code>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 =4w4k</code><br><code>-----END PGP MESSAGE-----</code></p><p><a href="/file/Zeke%20Ruan%20zeke.ruan@gmail.com-(0x04751ACD6E3A1903)-public.asc">点击下载GPG公钥</a><br>有效期至: 2028-08-11<br>密钥指纹: 89F2 BFE3 2381 92AF 5941  17A6 0475 1ACD 6E3A 1903<br>E-mail: <a href="mailto:&#x7a;&#101;&#107;&#x65;&#46;&#114;&#117;&#97;&#x6e;&#64;&#103;&#109;&#97;&#x69;&#x6c;&#46;&#99;&#111;&#x6d;">zeke.ruan@gmail.com</a><br>推荐支持GPG的邮件客户端: <a href="https://www.thunderbird.net/zh-CN/desktop/">Thunderbird</a>  </p>]]></content>
+    <content type="html"><![CDATA[<h2 id="GPG-公钥"><a href="#GPG-公钥" class="headerlink" title="GPG 公钥"></a>GPG 公钥</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br></pre></td><td class="code"><pre><code class="hljs text">-----BEGIN PGP PUBLIC KEY BLOCK-----<br><br>xsFNBGiarHYBEACfuUw0XtgKzSniRoKpbdNebJecAIRKnVlS9+eVOpkB06hyyXnd<br>LbYv171X7jxaDf2nscz/aj7x0kmR5vOVfsn+ebmt1MnI5300HSrOSSLXMD6M5gBd<br>PEwtVB9zuhp01Q39PQoXUX+TIomsGc0m3zgZbVD0P0ZkDuRv6hdlKhnVGHnT3RjB<br>f0UdexWNlJwSY0rrEFzfchdSF7TFOywXQjMUyIGfn5nsTenUzpveWf10RGFGpybc<br>5g0685BK6hmueIVvm/kHjjO9KCaW9el+1+pr8JGvL2GDnZxpKyMquprbsUudUwIw<br>kcy18d/c3v7JHnJPFqtgdygUIXEXjXF62Mi05ItSkGCL5uzdVMvsp15hMGZ7b4G5<br>uZe5JYn8iEC2D7vrOxFB8il7eNkJwSu4zQNMDWAxxmM2gqa+dpiTQQ6rCpn3JpL0<br>Kn0s85+9Xd2Na7rrWP8ABOVfJ/aGXVgFI9omPM+OzDx8y532wzEt6sAHCaPnAFFc<br>omjOlF9RfcCTQgjeVEEUu5OOn35XnwccICVAD+Z2RH50T1KIU2dHkMtuzZOgccnT<br>Z/lh+2IDG6zV9YB5/4Pr0lndFIHtI4geb50TTe+LRFcWE7WiQCXOBxdkm1Hh968s<br>SLdv3tA+qq9U1KgW45PhYNran8ZgJ6xQhsK4pDQYqRodldK93L9d9gCKTQARAQAB<br>zR9aZWtlIFJ1YW4gPHpla2UucnVhbkBnbWFpbC5jb20+wsGNBBMBCAA3FiEEifK/<br>4yOBkq9ZQRemBHUazW46GQMFAmiarHcFCQWjmoACGwMECwkIBwUVCAkKCwUWAgMB<br>AAAKCRAEdRrNbjoZA+tQD/9Yo5xef42fUCmGFfp4YV1g6dQnXZUbOaHJBWS5B/9t<br>93XuDPitDUkGUExbQ2oyViQbbWi4i1v628A7KY00bVibYWgX878zCtYTVRqdmosr<br>nV+6RB4PtN0P/rET76iBhiPmDsqGqk8OuuYxDCkn01GP36KSCBXTrDVcQnosh6an<br>IHv4X032yRPVao4QYMmVIYo2WJse6Txew16vz67VDl7l6pKWn24YSAikIM12UfWu<br>EWLk3ASW/HzYIbYzEERT6vpREsnaJY1eP4Jxnlbi5UkfbhuGJfoXF+ChsoioKTz4<br>4RtNL+qt34pIjXJlT/CWq4OLX/yyiXRjsPKcfxfe5xt5ORukit9htZSpUu6eSlCU<br>x2Tg8VHL2n7zSxRO47xW1yEke3HRNf5mircgSxorCC4tPYHIFTHQd5SkqykzxS3N<br>AYRLa/53lYSMhD38qJFE7+orAyc8NyrFeRtHXE0Ce06qWn/+VdrqXL3teh1DOU8Z<br>8k4eipr5unQDLoUXpXs8fDCDxgo3WTBoR7HJ3epMwS8idVkUWEQfpIuQ5sCx02UE<br>vkRCGzWDbX66zVrgxR4BoPAGsD9WkD5D6wYF8wlD1y9XTdo/MiNbDairvewrSO29<br>A5hyMWmfsaPzJ617SzIS2HfpS6mut6j6rBapqaDxb3Cq5cNnlYNeXfZ14BolOevz<br>Rs7BTQRomqx3ARAAxVD3kiggr3iLjFBFfu+azSSNHTUQQWEQqHgRp9xCSNB84f6o<br>84rcVoFwDG0/3Awfy2rEYef71Lw2aGjetH06RR8ZvadK26WcVUNvgS+WtfIKOlFl<br>epxaVwsmVYCFOTN4/2GRkO/QVzfg7SwlhoasDKVVt9h0fFxR3gvc+GddqjbBxV+h<br>8d18jEHU05Wjy/+WdM2tZyq3spbFxkb1BbV090uHDUgUaq4PDjHDCLY8QDqua95A<br>0xS0s+aVbHTdYlmN65LqAsYZL4X+ALBm7mVSpP66UKX9rQpxDU4GU46jN7wZASIc<br>HUes4TAefUaciAYrMZkhawZcSpa+QEzHQb7A3VIgBDlGgP2op6Th+Rg3gc3fM8c2<br>ULfPoQa9lsGxN3sWjJtBNqUZv6BTe8dLqdCvaJTuvlhtb2YB0nvR0Qfbtkp53vrM<br>hnqzIU+k4bgWZ/pMOpzYKh1mix9IjO+x5PnU4Bhpg07IFgd6aLwghmLBCK/dNaCg<br>QpEj5GbgOuZnuCNrRvlMays9GpG/0R31J8hp8Fpy1VxLK9v+LXeYMRQLFz/RhWjG<br>bigbnaSV0c6aOKhBMQB06M1xRCYDZ5cb5q88nyJvygx3eeUxfCvw8tqMTZwZH8UO<br>leS4iMOSbAPBxMss267IOkVaCxDjfQm06Wy2xrlz3lheKqM2g65wskZeZpEAEQEA<br>AcLBfAQYAQgAJhYhBInyv+MjgZKvWUEXpgR1Gs1uOhkDBQJomqx4BQkFo5qAAhsM<br>AAoJEAR1Gs1uOhkDwQQQAIkwQwcn2aCycwSfuoVyDIcclJCbuvBziE/JA6AcMhly<br>8uoOaoFJ+HXMKtg6vMLMFWOOftHn401I8JMByyVWTM3V1jPN6giDXVAfrvDSI+jH<br>xx236E1hjYjsGf0TpIEqp9iAn/zKOZmB8j/Gn2DfcKtZ+7+Z2st6iTcJI8WNdXhv<br>RBs6l6m3MCch9PNBEjVbbOAGT4MwTSFkUCMxW/H6jWlYNymy7jqteiT/AybCEKBQ<br>bMsDvg/cAFssl3oK97smeoQE51/RN+fkoPiF7OSVyiEoo2PtgTRVJ3VoRLJaFHtQ<br>+jt0u5/gn2PCXwYqDrFuqIqE7ysbaoOcAU+hohxYSyAC7YqSvj4peh7iP/JgiOEz<br>xtDbZrJuUvQYASTFlOlnuFPyqCPQYl/q3qBJAT7DHaJm0TN5GqN9u+PROcPSUcza<br>K8vRcn919woKo0oILn5ieG60eIM6Gk/bbXh1rf9fYiRsmKkyOsgJlgOrOkYEX+91<br>oZf4XlkMqohaWKE3ZVWAp1bKguDXUvtXKVJ8Nf8tGyD+OIwnVUwpLyNcNez4H4vo<br>l58RTTXkZ0BVXY2AEHAwAnIMQDGvb+DXBwFgkXHinLIN32lS0bSRCQPRkiITyuy1<br>V0osdX+7MJPrrDaj63hSY//zNAwGRtvWTCGaUmiGKoxVh3DHdv8atlvm9oUPOdNH<br>=4w4k<br>-----END PGP PUBLIC KEY BLOCK-----<br></code></pre></td></tr></table></figure><p><a href="/file/Zeke%20Ruan%20zeke.ruan@gmail.com-(0x04751ACD6E3A1903)-public.asc">点击下载 GPG 公钥</a></p><ul><li>有效期至：2028-08-11</li><li>密钥指纹：<code>89F2 BFE3 2381 92AF 5941 17A6 0475 1ACD 6E3A 1903</code></li><li>E-mail：<code>zeke.ruan@gmail.com</code></li><li>推荐支持 GPG 的邮件客户端：<a href="https://www.thunderbird.net/zh-CN/desktop/">Thunderbird</a></li></ul>]]></content>
     
     
     <categories>
       
-      <category>GPG-key</category>
+      <category>安全</category>
+      
+      <category>密码学</category>
       
     </categories>
     
     
     <tags>
       
-      <tag>GPG-key</tag>
+      <tag>GPG</tag>
+      
+      <tag>PGP</tag>
+      
+      <tag>Thunderbird</tag>
       
     </tags>
     
@@ -158,25 +192,29 @@
   
   
   <entry>
-    <title>Ubuntu 安装 Docker</title>
+    <title>Ubuntu 安装 Docker Engine：配置官方 Apt 存储库</title>
     <link href="/Ubuntu-%E5%AE%89%E8%A3%85-Docker.html"/>
     <url>/Ubuntu-%E5%AE%89%E8%A3%85-Docker.html</url>
     
-    <content type="html"><![CDATA[<p>Ubuntu 安装 Docker<br>在安装 Docker 之前，您需要卸载所有有冲突的软件包  </p><h3 id="运行以下命令来卸载所有冲突的包"><a href="#运行以下命令来卸载所有冲突的包" class="headerlink" title="运行以下命令来卸载所有冲突的包:"></a>运行以下命令来卸载所有冲突的包:</h3><p><code>for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done</code><br>使用apt存储库安装<br>在新的主机上首次安装 Docker 之前，您需要设置 Docker apt存储库。之后，您可以从存储库安装和更新 Docker  </p><h3 id="设置-Docker-的-apt-存储库"><a href="#设置-Docker-的-apt-存储库" class="headerlink" title="设置 Docker 的 apt 存储库"></a>设置 Docker 的 apt 存储库</h3><p>&#96;&#96;<br><code># Add Docker&#39;s official GPG key:</code><br>sudo apt-get update<br>sudo apt-get install ca-certificates curl<br>sudo install -m 0755 -d &#x2F;etc&#x2F;apt&#x2F;keyrings<br>sudo curl -fsSL <a href="https://download.docker.com/linux/ubuntu/gpg">https://download.docker.com/linux/ubuntu/gpg</a> -o &#x2F;etc&#x2F;apt&#x2F;keyrings&#x2F;docker.asc<br>sudo chmod a+r &#x2F;etc&#x2F;apt&#x2F;keyrings&#x2F;docker.asc  </p><p><code># Add the repository to Apt sources:</code><br>echo “deb [arch&#x3D;$(dpkg –print-architecture) signed-by&#x3D;&#x2F;etc&#x2F;apt&#x2F;keyrings&#x2F;docker.asc] <a href="https://download.docker.com/linux/ubuntu">https://download.docker.com/linux/ubuntu</a> $(. &#x2F;etc&#x2F;os-release &amp;&amp; echo “${UBUNTU_CODENAME:-$VERSION_CODENAME}”) stable” | sudo tee &#x2F;etc&#x2F;apt&#x2F;sources.list.d&#x2F;docker.list &gt; &#x2F;dev&#x2F;null</p><p>sudo apt-get update&#96;&#96;  </p><h3 id="安装-Docker-包"><a href="#安装-Docker-包" class="headerlink" title="安装 Docker 包"></a>安装 Docker 包</h3><p>sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin  </p><h3 id="通过运行镜像来验证安装是否成功"><a href="#通过运行镜像来验证安装是否成功" class="headerlink" title="通过运行镜像来验证安装是否成功"></a>通过运行镜像来验证安装是否成功</h3><p>sudo docker run hello-world  </p>]]></content>
+    <content type="html"><![CDATA[<p>在安装 Docker 之前，需要卸载所有可能发生冲突的软件包。</p><h2 id="卸载冲突的软件包"><a href="#卸载冲突的软件包" class="headerlink" title="卸载冲突的软件包"></a>卸载冲突的软件包</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-keyword">for</span> pkg <span class="hljs-keyword">in</span> docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; <span class="hljs-keyword">do</span><br>  <span class="hljs-built_in">sudo</span> apt-get remove <span class="hljs-variable">$pkg</span><br><span class="hljs-keyword">done</span><br></code></pre></td></tr></table></figure><h2 id="设置-Docker-Apt-存储库"><a href="#设置-Docker-Apt-存储库" class="headerlink" title="设置 Docker Apt 存储库"></a>设置 Docker Apt 存储库</h2><p>在新的主机上首次安装 Docker 前，需要先设置 Docker Apt 存储库。之后，可以从该存储库安装和更新 Docker。</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Add Docker&#x27;s official GPG key:</span><br><span class="hljs-built_in">sudo</span> apt-get update<br><span class="hljs-built_in">sudo</span> apt-get install ca-certificates curl<br><span class="hljs-built_in">sudo</span> install -m 0755 -d /etc/apt/keyrings<br><span class="hljs-built_in">sudo</span> curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc<br><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chmod</span> a+r /etc/apt/keyrings/docker.asc<br><br><span class="hljs-comment"># Add the repository to Apt sources:</span><br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;deb [arch=<span class="hljs-subst">$(dpkg --print-architecture)</span> signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu <span class="hljs-subst">$(. /etc/os-release &amp;&amp; echo <span class="hljs-string">&quot;<span class="hljs-variable">$&#123;UBUNTU_CODENAME:-<span class="hljs-variable">$VERSION_CODENAME</span>&#125;</span>&quot;</span>)</span> stable&quot;</span> | <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tee</span> /etc/apt/sources.list.d/docker.list &gt; /dev/null<br><br><span class="hljs-built_in">sudo</span> apt-get update<br></code></pre></td></tr></table></figure><h2 id="安装-Docker"><a href="#安装-Docker" class="headerlink" title="安装 Docker"></a>安装 Docker</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin<br></code></pre></td></tr></table></figure><h2 id="验证安装"><a href="#验证安装" class="headerlink" title="验证安装"></a>验证安装</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> docker run hello-world<br></code></pre></td></tr></table></figure>]]></content>
     
     
     <categories>
       
       <category>运维</category>
       
-      <category>docker</category>
+      <category>Docker</category>
       
     </categories>
     
     
     <tags>
       
-      <tag>docker</tag>
+      <tag>Docker</tag>
+      
+      <tag>Ubuntu</tag>
+      
+      <tag>Docker Engine</tag>
       
     </tags>
     
@@ -185,29 +223,29 @@
   
   
   <entry>
-    <title>docker安装redis:6.2.14</title>
+    <title>Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化</title>
     <link href="/docker%E5%AE%89%E8%A3%85redis-6-2-14.html"/>
     <url>/docker%E5%AE%89%E8%A3%85redis-6-2-14.html</url>
     
-    <content type="html"><![CDATA[<p>docker安装redis:6.2.14  </p><h1 id="拉取redis镜像"><a href="#拉取redis镜像" class="headerlink" title="拉取redis镜像"></a>拉取redis镜像</h1><p>docker pull redis:6.2.14  </p><h1 id="创建挂载目录"><a href="#创建挂载目录" class="headerlink" title="创建挂载目录"></a>创建挂载目录</h1><p>sudo mkdir &#x2F;docker-data&#x2F;redis  </p><h1 id="下载redis-conf文件"><a href="#下载redis-conf文件" class="headerlink" title="下载redis.conf文件"></a>下载redis.conf文件</h1><p>cd &#x2F;docker-data&#x2F;redis<br>sudo wget <a href="https://raw.githubusercontent.com/redis/redis/6.2.14/redis.conf">https://raw.githubusercontent.com/redis/redis/6.2.14/redis.conf</a></p><h1 id="权限"><a href="#权限" class="headerlink" title="权限"></a>权限</h1><p>chmod 777 redis.conf  </p><h1 id="修改默认配置信息"><a href="#修改默认配置信息" class="headerlink" title="修改默认配置信息"></a>修改默认配置信息</h1><p>sudo vi &#x2F;docker-data&#x2F;redis&#x2F;redis.conf<br>bind 127.0.0.1 # 这行要注释掉，解除本地连接限制<br>protected-mode no # 默认yes，如果设置为yes，则只允许在本机的回环连接，其他机器无法连接。<br>daemonize no # 默认no 为不守护进程模式，docker部署不需要改为yes，docker run -d本身就是后台启动，不然会冲突<br>requirepass 123456 # 设置密码<br>appendonly yes # 持久化  </p><h1 id="docker启动redis"><a href="#docker启动redis" class="headerlink" title="docker启动redis"></a>docker启动redis</h1><p>docker run –name redis \<br>-p 6379:6379 \<br>-v &#x2F;docker-data&#x2F;redis&#x2F;redis.conf:&#x2F;etc&#x2F;redis&#x2F;redis.conf \<br>-v &#x2F;docker-data&#x2F;redis:&#x2F;data \<br>-d redis:6.2.14 redis-server &#x2F;etc&#x2F;redis&#x2F;redis.conf –appendonly yes  </p><h2 id="说明"><a href="#说明" class="headerlink" title="说明"></a>说明</h2><p>-p 6379:6379：端口映射，前面是宿主机，后面是容器。<br>–name redis：指定该容器名称。<br>-v 挂载文件或目录：前面是宿主机，后面是容器。<br>-d redis redis-server &#x2F;etc&#x2F;redis&#x2F;redis.conf：表示后台启动redis，以配置文件启动redis，加载容器内的conf文件。<br>appendonly yes：开启redis 持久化。  </p><h1 id="查看运行状态"><a href="#查看运行状态" class="headerlink" title="查看运行状态"></a>查看运行状态</h1><p>docker logs redis  </p>]]></content>
+    <content type="html"><![CDATA[<p>使用 Docker 安装 Redis 6.2.14。</p><h2 id="拉取-Redis-镜像"><a href="#拉取-Redis-镜像" class="headerlink" title="拉取 Redis 镜像"></a>拉取 Redis 镜像</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker pull redis:6.2.14  <br></code></pre></td></tr></table></figure><h2 id="创建挂载目录"><a href="#创建挂载目录" class="headerlink" title="创建挂载目录"></a>创建挂载目录</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">mkdir</span> /docker-data/redis  <br></code></pre></td></tr></table></figure><h2 id="下载-redis-conf"><a href="#下载-redis-conf" class="headerlink" title="下载 redis.conf"></a>下载 redis.conf</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /docker-data/redis<br><span class="hljs-built_in">sudo</span> wget https://raw.githubusercontent.com/redis/redis/6.2.14/redis.conf<br></code></pre></td></tr></table></figure><h2 id="设置权限"><a href="#设置权限" class="headerlink" title="设置权限"></a>设置权限</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">chmod</span> 777 redis.conf  <br></code></pre></td></tr></table></figure><h2 id="修改默认配置"><a href="#修改默认配置" class="headerlink" title="修改默认配置"></a>修改默认配置</h2><p>编辑配置文件：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> vi /docker-data/redis/redis.conf<br></code></pre></td></tr></table></figure><p>修改以下配置：</p><figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-comment"># bind 127.0.0.1 # 注释此行，解除本地连接限制</span><br>protected-mode no <span class="hljs-comment"># 默认值为 yes；设为 yes 时，仅允许本机回环连接</span><br>daemonize no <span class="hljs-comment"># Docker 已通过 docker run -d 在后台运行，无需启用守护进程</span><br>requirepass 123456 <span class="hljs-comment"># 设置密码</span><br>appendonly yes <span class="hljs-comment"># 开启持久化</span><br></code></pre></td></tr></table></figure><h2 id="启动-Redis"><a href="#启动-Redis" class="headerlink" title="启动 Redis"></a>启动 Redis</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run --name redis \<br>  -p 6379:6379 \<br>  -v /docker-data/redis/redis.conf:/etc/redis/redis.conf \<br>  -v /docker-data/redis:/data \<br>  -d redis:6.2.14 redis-server /etc/redis/redis.conf --appendonly <span class="hljs-built_in">yes</span><br></code></pre></td></tr></table></figure><h2 id="参数说明"><a href="#参数说明" class="headerlink" title="参数说明"></a>参数说明</h2><ul><li><code>-p 6379:6379</code>：端口映射，前面是宿主机端口，后面是容器端口。</li><li><code>--name redis</code>：指定容器名称。</li><li><code>-v</code>：挂载文件或目录，前面是宿主机路径，后面是容器路径。</li><li><code>-d redis:6.2.14 redis-server /etc/redis/redis.conf</code>：在后台启动 Redis，并加载容器内的配置文件。</li><li><code>--appendonly yes</code>：开启 Redis 持久化。</li></ul><h2 id="查看运行状态"><a href="#查看运行状态" class="headerlink" title="查看运行状态"></a>查看运行状态</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker logs redis<br></code></pre></td></tr></table></figure>]]></content>
     
     
     <categories>
       
       <category>运维</category>
       
-      <category>docker</category>
-      
-      <category>redis</category>
+      <category>Docker</category>
       
     </categories>
     
     
     <tags>
       
-      <tag>redis</tag>
+      <tag>Docker</tag>
       
-      <tag>docker</tag>
+      <tag>Redis</tag>
+      
+      <tag>AOF</tag>
       
     </tags>
     
@@ -216,29 +254,29 @@
   
   
   <entry>
-    <title>docker安装nginx</title>
+    <title>Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录</title>
     <link href="/docker%E5%AE%89%E8%A3%85nginx.html"/>
     <url>/docker%E5%AE%89%E8%A3%85nginx.html</url>
     
-    <content type="html"><![CDATA[<p>docker安装nginx<br>docker run -p 80:80 -p 443:443 –name nginx -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;nginx.conf:&#x2F;etc&#x2F;nginx&#x2F;nginx.conf -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;conf.d:&#x2F;etc&#x2F;nginx&#x2F;conf.d -v &#x2F;docker-data&#x2F;nginx&#x2F;log:&#x2F;var&#x2F;log&#x2F;nginx -v &#x2F;docker-data&#x2F;nginx&#x2F;ssl:&#x2F;etc&#x2F;nginx&#x2F;ssl&#x2F; -v &#x2F;docker-data&#x2F;nginx&#x2F;html:&#x2F;usr&#x2F;share&#x2F;nginx&#x2F;html -d nginx:latest</p>]]></content>
+    <content type="html"><![CDATA[<p>使用 Docker 创建 Nginx 容器，并挂载配置、日志、证书和站点目录。</p><h2 id="启动-Nginx"><a href="#启动-Nginx" class="headerlink" title="启动 Nginx"></a>启动 Nginx</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -p 80:80 -p 443:443 --name nginx -v /docker-data/nginx/conf/nginx.conf:/etc/nginx/nginx.conf -v /docker-data/nginx/conf/conf.d:/etc/nginx/conf.d -v /docker-data/nginx/log:/var/log/nginx -v /docker-data/nginx/ssl:/etc/nginx/ssl/ -v /docker-data/nginx/html:/usr/share/nginx/html -d nginx:latest<br></code></pre></td></tr></table></figure>]]></content>
     
     
     <categories>
       
       <category>运维</category>
       
-      <category>docker</category>
-      
-      <category>nginx</category>
+      <category>Docker</category>
       
     </categories>
     
     
     <tags>
       
-      <tag>nginx</tag>
+      <tag>Docker</tag>
       
-      <tag>docker</tag>
+      <tag>Nginx</tag>
+      
+      <tag>SSL</tag>
       
     </tags>
     

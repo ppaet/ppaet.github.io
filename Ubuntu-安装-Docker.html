@@ -19,22 +19,24 @@
   <meta name="author" content="ppaet">
   <meta name="keywords" content="">
   
-    <meta name="description" content="Ubuntu 安装 Docker在安装 Docker 之前，您需要卸载所有有冲突的软件包   运行以下命令来卸载所有冲突的包:for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done使用apt存储库">
+    <meta name="description" content="在 Ubuntu 上卸载冲突软件包，配置 Docker 官方 Apt 存储库，安装 Docker Engine、Buildx 和 Compose 插件并验证运行。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Ubuntu 安装 Docker">
+<meta property="og:title" content="Ubuntu 安装 Docker Engine：配置官方 Apt 存储库">
 <meta property="og:url" content="https://ppaet.github.io/Ubuntu-%E5%AE%89%E8%A3%85-Docker.html">
 <meta property="og:site_name" content="ppaet的个人博客">
-<meta property="og:description" content="Ubuntu 安装 Docker在安装 Docker 之前，您需要卸载所有有冲突的软件包   运行以下命令来卸载所有冲突的包:for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done使用apt存储库">
+<meta property="og:description" content="在 Ubuntu 上卸载冲突软件包，配置 Docker 官方 Apt 存储库，安装 Docker Engine、Buildx 和 Compose 插件并验证运行。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-08-12T02:27:53.000Z">
-<meta property="article:modified_time" content="2026-03-31T07:56:58.526Z">
+<meta property="article:modified_time" content="2026-07-24T02:20:48.210Z">
 <meta property="article:author" content="ppaet">
-<meta property="article:tag" content="docker">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="Ubuntu">
+<meta property="article:tag" content="Docker Engine">
 <meta name="twitter:card" content="summary_large_image">
   
   
   
-  <title>Ubuntu 安装 Docker - ppaet的个人博客</title>
+  <title>Ubuntu 安装 Docker Engine：配置官方 Apt 存储库 - ppaet的个人博客</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -213,7 +215,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Ubuntu 安装 Docker"></span>
+            <span id="subtitle" data-typed-text="Ubuntu 安装 Docker Engine：配置官方 Apt 存储库"></span>
           
         </div>
 
@@ -236,7 +238,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          227 字
+          175 字
         
       </span>
     
@@ -293,18 +295,20 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Ubuntu 安装 Docker</h1>
+            <h1 id="seo-header">Ubuntu 安装 Docker Engine：配置官方 Apt 存储库</h1>
             
             
               <div class="markdown-body">
                 
-                <p>Ubuntu 安装 Docker<br>在安装 Docker 之前，您需要卸载所有有冲突的软件包  </p>
-<h3 id="运行以下命令来卸载所有冲突的包"><a href="#运行以下命令来卸载所有冲突的包" class="headerlink" title="运行以下命令来卸载所有冲突的包:"></a>运行以下命令来卸载所有冲突的包:</h3><p><code>for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done</code><br>使用apt存储库安装<br>在新的主机上首次安装 Docker 之前，您需要设置 Docker apt存储库。之后，您可以从存储库安装和更新 Docker  </p>
-<h3 id="设置-Docker-的-apt-存储库"><a href="#设置-Docker-的-apt-存储库" class="headerlink" title="设置 Docker 的 apt 存储库"></a>设置 Docker 的 apt 存储库</h3><p>&#96;&#96;<br><code># Add Docker&#39;s official GPG key:</code><br>sudo apt-get update<br>sudo apt-get install ca-certificates curl<br>sudo install -m 0755 -d &#x2F;etc&#x2F;apt&#x2F;keyrings<br>sudo curl -fsSL <a target="_blank" rel="noopener" href="https://download.docker.com/linux/ubuntu/gpg">https://download.docker.com/linux/ubuntu/gpg</a> -o &#x2F;etc&#x2F;apt&#x2F;keyrings&#x2F;docker.asc<br>sudo chmod a+r &#x2F;etc&#x2F;apt&#x2F;keyrings&#x2F;docker.asc  </p>
-<p><code># Add the repository to Apt sources:</code><br>echo “deb [arch&#x3D;$(dpkg –print-architecture) signed-by&#x3D;&#x2F;etc&#x2F;apt&#x2F;keyrings&#x2F;docker.asc] <a target="_blank" rel="noopener" href="https://download.docker.com/linux/ubuntu">https://download.docker.com/linux/ubuntu</a> $(. &#x2F;etc&#x2F;os-release &amp;&amp; echo “${UBUNTU_CODENAME:-$VERSION_CODENAME}”) stable” | sudo tee &#x2F;etc&#x2F;apt&#x2F;sources.list.d&#x2F;docker.list &gt; &#x2F;dev&#x2F;null</p>
-<p>sudo apt-get update&#96;&#96;  </p>
-<h3 id="安装-Docker-包"><a href="#安装-Docker-包" class="headerlink" title="安装 Docker 包"></a>安装 Docker 包</h3><p>sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin  </p>
-<h3 id="通过运行镜像来验证安装是否成功"><a href="#通过运行镜像来验证安装是否成功" class="headerlink" title="通过运行镜像来验证安装是否成功"></a>通过运行镜像来验证安装是否成功</h3><p>sudo docker run hello-world  </p>
+                <p>在安装 Docker 之前，需要卸载所有可能发生冲突的软件包。</p>
+<h2 id="卸载冲突的软件包"><a href="#卸载冲突的软件包" class="headerlink" title="卸载冲突的软件包"></a>卸载冲突的软件包</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-keyword">for</span> pkg <span class="hljs-keyword">in</span> docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; <span class="hljs-keyword">do</span><br>  <span class="hljs-built_in">sudo</span> apt-get remove <span class="hljs-variable">$pkg</span><br><span class="hljs-keyword">done</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="设置-Docker-Apt-存储库"><a href="#设置-Docker-Apt-存储库" class="headerlink" title="设置 Docker Apt 存储库"></a>设置 Docker Apt 存储库</h2><p>在新的主机上首次安装 Docker 前，需要先设置 Docker Apt 存储库。之后，可以从该存储库安装和更新 Docker。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Add Docker&#x27;s official GPG key:</span><br><span class="hljs-built_in">sudo</span> apt-get update<br><span class="hljs-built_in">sudo</span> apt-get install ca-certificates curl<br><span class="hljs-built_in">sudo</span> install -m 0755 -d /etc/apt/keyrings<br><span class="hljs-built_in">sudo</span> curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc<br><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chmod</span> a+r /etc/apt/keyrings/docker.asc<br><br><span class="hljs-comment"># Add the repository to Apt sources:</span><br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;deb [arch=<span class="hljs-subst">$(dpkg --print-architecture)</span> signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu <span class="hljs-subst">$(. /etc/os-release &amp;&amp; echo <span class="hljs-string">&quot;<span class="hljs-variable">$&#123;UBUNTU_CODENAME:-<span class="hljs-variable">$VERSION_CODENAME</span>&#125;</span>&quot;</span>)</span> stable&quot;</span> | <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tee</span> /etc/apt/sources.list.d/docker.list &gt; /dev/null<br><br><span class="hljs-built_in">sudo</span> apt-get update<br></code></pre></td></tr></table></figure>
+
+<h2 id="安装-Docker"><a href="#安装-Docker" class="headerlink" title="安装 Docker"></a>安装 Docker</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin<br></code></pre></td></tr></table></figure>
+
+<h2 id="验证安装"><a href="#验证安装" class="headerlink" title="验证安装"></a>验证安装</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> docker run hello-world<br></code></pre></td></tr></table></figure>
 
                 
               </div>
@@ -326,15 +330,12 @@
   <a href="/categories/%E8%BF%90%E7%BB%B4/" class="category-chain-item">运维</a>
   
   
+    <span>></span>
+    
+  <a href="/categories/%E8%BF%90%E7%BB%B4/Docker/" class="category-chain-item">Docker</a>
+  
+  
 
-      </span>
-    
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/docker/" class="category-chain-item">docker</a>
-  
   
 
       </span>
@@ -348,7 +349,11 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tags/docker/" class="print-no-link">#docker</a>
+        <a href="/tags/Docker/" class="print-no-link">#Docker</a>
+      
+        <a href="/tags/Ubuntu/" class="print-no-link">#Ubuntu</a>
+      
+        <a href="/tags/Docker-Engine/" class="print-no-link">#Docker Engine</a>
       
     </div>
   
@@ -360,7 +365,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>Ubuntu 安装 Docker</div>
+      <div>Ubuntu 安装 Docker Engine：配置官方 Apt 存储库</div>
       <div>https://ppaet.github.io/Ubuntu-安装-Docker.html</div>
     </div>
     <div class="license-meta">
@@ -405,9 +410,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/GPG-key.html" title="GPG-key">
+                      <a href="/GPG-key.html" title="GPG 公钥下载：密钥指纹、有效期与 Thunderbird 客户端">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">GPG-key</span>
+                        <span class="hidden-mobile">GPG 公钥下载：密钥指纹、有效期与 Thunderbird 客户端</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -415,8 +420,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/docker%E5%AE%89%E8%A3%85redis-6-2-14.html" title="docker安装redis:6.2.14">
-                        <span class="hidden-mobile">docker安装redis:6.2.14</span>
+                      <a href="/docker%E5%AE%89%E8%A3%85redis-6-2-14.html" title="Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化">
+                        <span class="hidden-mobile">Docker 安装 Redis 6.2.14：配置挂载与 AOF 持久化</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
