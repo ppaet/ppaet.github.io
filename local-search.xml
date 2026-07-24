@@ -220,7 +220,7 @@
     <link href="/docker%E5%AE%89%E8%A3%85nginx.html"/>
     <url>/docker%E5%AE%89%E8%A3%85nginx.html</url>
     
-    <content type="html"><![CDATA[<p>docker安装nginx<br>docker run <br>-p 80:80 -p 443:443 <br>–name nginx <br>-v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;nginx.conf:&#x2F;etc&#x2F;nginx&#x2F;nginx.conf <br>-v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;conf.d:&#x2F;etc&#x2F;nginx&#x2F;conf.d <br>-v &#x2F;docker-data&#x2F;nginx&#x2F;log:&#x2F;var&#x2F;log&#x2F;nginx<br>-v &#x2F;docker-data&#x2F;nginx&#x2F;ssl:&#x2F;etc&#x2F;nginx&#x2F;ssl&#x2F; <br>-v &#x2F;docker-data&#x2F;nginx&#x2F;html:&#x2F;usr&#x2F;share&#x2F;nginx&#x2F;html <br>-d nginx:latest</p>]]></content>
+    <content type="html"><![CDATA[<p>docker安装nginx<br>docker run -p 80:80 -p 443:443 –name nginx -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;nginx.conf:&#x2F;etc&#x2F;nginx&#x2F;nginx.conf -v &#x2F;docker-data&#x2F;nginx&#x2F;conf&#x2F;conf.d:&#x2F;etc&#x2F;nginx&#x2F;conf.d -v &#x2F;docker-data&#x2F;nginx&#x2F;log:&#x2F;var&#x2F;log&#x2F;nginx -v &#x2F;docker-data&#x2F;nginx&#x2F;ssl:&#x2F;etc&#x2F;nginx&#x2F;ssl&#x2F; -v &#x2F;docker-data&#x2F;nginx&#x2F;html:&#x2F;usr&#x2F;share&#x2F;nginx&#x2F;html -d nginx:latest</p>]]></content>
     
     
     <categories>
