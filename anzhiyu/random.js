@@ -1,0 +1,3 @@
+var posts=["Docker安装ElasticSearch.html","GPG-key.html","Docker安装配置RabbitMQ并安装x-delayed-message插件.html","Ubuntu-安装-Docker.html","KMS-激活-Windows-和-Office.html","VS-Code-终端无法执行命令-报错：无法将-项识别为-cmdlet、函数、脚本文件或可运行程序的名称.html","docker安装nginx.html","docker安装redis-6-2-14.html","Mysql关闭ONLY-FULL-GROUP-BY.html","spring允许cors跨域配置.html"];function toRandomPost(){
+    pjax.loadUrl('/'+posts[Math.floor(Math.random() * posts.length)]);
+  };
