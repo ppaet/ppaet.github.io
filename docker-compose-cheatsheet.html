@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>Docker 与 Docker Compose 常用命令速查表 | ppaet的个人博客</title><meta name="keywords" content="Docker,Docker Engine,Docker Compose"><meta name="author" content="ppaet"><meta name="copyright" content="ppaet"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7fbfc"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="Docker 与 Docker Compose 常用命令速查表"><meta name="application-name" content="Docker 与 Docker Compose 常用命令速查表"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7fbfc"><meta property="og:type" content="article"><meta property="og:title" content="Docker 与 Docker Compose 常用命令速查表"><meta property="og:url" content="https://blog.ppaet.top/docker-compose-cheatsheet.html"><meta property="og:site_name" content="ppaet的个人博客"><meta property="og:description" content="面向日常开发和运维，按任务对照 Docker 与 Docker Compose 命令。快速查找容器启停、日志排错、镜像更新和配置重载方法，清理磁盘前先确认数据卷的保留范围。"><meta property="og:locale" content="zh-CN"><meta property="og:image" content="https://blog.ppaet.top/img/default_cover.jpg"><meta property="article:author" content="ppaet"><meta property="article:tag"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://blog.ppaet.top/img/default_cover.jpg"><meta name="description" content="面向日常开发和运维，按任务对照 Docker 与 Docker Compose 命令。快速查找容器启停、日志排错、镜像更新和配置重载方法，清理磁盘前先确认数据卷的保留范围。"><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://blog.ppaet.top/docker-compose-cheatsheet.html"><link rel="preconnect" href="//cdn.cbd.int"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/@fancyapps/ui@6.1.6/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  linkPageTop: undefined,
+  peoplecanvas: undefined,
+  postHeadAiDescription: undefined,
+  diytitle: {"enable":true,"leaveTitle":"w(ﾟДﾟ)w 不要走！再看看嘛！","backTitle":"♪(^∇^*)欢迎肥来！"},
+  LA51: undefined,
+  greetingBox: undefined,
+  twikooEnvId: '',
+  commentBarrageConfig:undefined,
+  music_page_default: "nav_music",
+  root: '/',
+  preloader: undefined,
+  friends_vue_info: undefined,
+  navMusic: false,
+  mainTone: undefined,
+  authorStatus: undefined,
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    simplehomepage: false,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"作者: ppaet","link":"链接: ","source":"来源: ppaet的个人博客","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。","copySuccess":"复制成功，复制和转载请标注本文地址"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.cbd.int/flickr-justified-gallery@2.2.0/dist/fjGallery.min.js',
+      css: 'https://cdn.cbd.int/flickr-justified-gallery@2.2.0/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: true,
+  islazyload: true,
+  isAnchor: false,
+  shortcutKey: undefined,
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  configTitle: 'ppaet的个人博客',
+  title: 'Docker 与 Docker Compose 常用命令速查表',
+  postAI: '',
+  pageFillDescription: '常用操作对照表, Compose 启动与更新, 改了什么就用哪条命令, 更新镜像仓库里的版本, 指定配置文件和项目, 服务启动失败排查, 单容器运行与文件复制, 本机启动 Nginx, 复制文件, 镜像构建与传输, 数据卷与网络, 清理磁盘前先确认范围, 相关教程查日志进容器更新服务时先看下表列示例用容器名列用服务名在所在目录执行命令用查容器名用查服务名常用操作对照表要做什么容器服务查看状态含已退出的容器启动已有容器停止并保留容器重启跟踪最近行及新增日志查最近半小时日志进入运行中的容器查看进程查看和内存删除已停止的容器首次启动项目用只想暂时停机用下次用即可默认提供交互式终端镜像装有时可以把换成按结束日志跟踪用退出交互式启动与更新改了什么就用哪条命令场景命令首次创建并后台启动整个项目启动及其依赖修改了端口挂载或传给容器的环境变量修改了需要打包进镜像的代码或依赖已运行仅重新构建并更新配置未变仍要重建容器用服务配置开一个临时容器退出时删除拆除项目容器和项目网络改了后变量没变只重启已有容器先确认服务通过或引用了变量再执行检测到服务配置或镜像变化时会重新创建容器更新镜像仓库里的版本适用于配置了的服务先拉取镜像再更新容器最后检查运行状态如果服务用从本地源码构建怀疑缓存影响结果时可以重新构建指定配置文件和项目先校验再用同一组参数启动依次载入基础配置和开发环境覆盖项后续查看日志重启或停止时沿用相同的和参数避免操作到其他项目服务启动失败排查检查当前环境和服务端连接若只有客户端版本先检查是否启动校验配置查看哪些服务已退出或正在重启查看故障服务带时间戳的日志容器已退出时先查日志等服务运行后再使用进一步检查命令查看当前机器可见的项目含已停止的项目查看合并替换变量后的配置分享前注意脱敏同时跟踪两个服务的日志查容器端口映射查服务的容器端口映射到哪里查容器退出码挂载和网络等信息单容器运行与文件复制本机启动下例仅将端口绑定到本机启动后访问多行命令使用或的续行符在中可去掉反斜杠并合成一行执行参数含义后台运行交互式终端指定容器名将宿主机回环地址的端口转发到容器的端口将命名卷挂载到容器的将宿主机目录只读挂载到容器传入单个变量从文件加载变量自动重启手动停止后保持停止临时容器退出后自动删除不能与重启策略同时使用限制和内存复制文件容器宿主机宿主机容器会覆盖目标文件检查语法通过后才重载直接复制到容器可写层的文件会随容器删除长期使用的配置可参考安装并挂载配置镜像构建与传输操作命令列出本地镜像拉取指定标签用当前目录作为构建上下文查看镜像详情查看构建历史导出镜像在另一台机器导入镜像删除本地镜像标签推送到前将换成有推送权限的用户名或组织名只导出镜像数据库卷需要单独备份数据卷与网络操作数据卷网络列出创建查看详情查关联容器把已有容器加入网络用断开用项目内的服务连接同一网络后可用服务名和容器端口通信例如清理磁盘前先确认范围先运行查看占用再按需选择下表中的单项操作不要整表依次执行例如删除已停止的数据库容器后原来关联的卷可能变成未使用的卷后续清理就可能删除其中的数据命令会删除什么未使用的构建缓存悬空镜像没有任何容器引用的镜像所有已停止的容器及其可写层未使用的网络不含系统内置网络项目容器项目网络声明的非外部命名卷及容器附带的匿名卷未被任何容器引用的本地匿名卷未被任何容器引用的本地卷包括命名卷已停止的容器未使用的网络和镜像构建缓存及未使用的匿名卷普通的默认保留卷但下次不会自动重新挂载原来的匿名卷数据库建议使用命名卷或明确的宿主机目录执行或前确认当前环境挂载位置和备份可用性相关教程安装和插件安装并配置持久化命令参考命令参考',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-25 18:14:02',
+  postMainColor: '',
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7fbfc')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.3.0"></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><a id="site-name" href="/" accesskey="h"><div class="title">ppaet的个人博客</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 归档</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随机文章</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"></ul></div><div class="console-card-group"><div class="console-card-group-left"><div class="console-card" id="card-newest-comments"><div class="card-content"><div class="author-content-item-tips">互动</div><span class="author-content-item-title"> 最新评论</span></div><div class="aside-list"><span>正在加载中...</span></div></div></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AOF/" style="font-size: 1.05rem;">AOF<sup>1</sup></a><a href="/tags/CORS/" style="font-size: 1.05rem;">CORS<sup>2</sup></a><a href="/tags/Docker/" style="font-size: 1.05rem;">Docker<sup>6</sup></a><a href="/tags/Docker-Compose/" style="font-size: 1.05rem;">Docker Compose<sup>1</sup></a><a href="/tags/Docker-Engine/" style="font-size: 1.05rem;">Docker Engine<sup>2</sup></a><a href="/tags/Elasticsearch/" style="font-size: 1.05rem;">Elasticsearch<sup>1</sup></a><a href="/tags/ExecutionPolicy/" style="font-size: 1.05rem;">ExecutionPolicy<sup>1</sup></a><a href="/tags/GPG/" style="font-size: 1.05rem;">GPG<sup>1</sup></a><a href="/tags/KMS/" style="font-size: 1.05rem;">KMS<sup>1</sup></a><a href="/tags/MySQL/" style="font-size: 1.05rem;">MySQL<sup>1</sup></a><a href="/tags/Nginx/" style="font-size: 1.05rem;">Nginx<sup>1</sup></a><a href="/tags/ONLY-FULL-GROUP-BY/" style="font-size: 1.05rem;">ONLY_FULL_GROUP_BY<sup>1</sup></a><a href="/tags/Office/" style="font-size: 1.05rem;">Office<sup>1</sup></a><a href="/tags/PGP/" style="font-size: 1.05rem;">PGP<sup>1</sup></a><a href="/tags/PowerShell/" style="font-size: 1.05rem;">PowerShell<sup>1</sup></a><a href="/tags/RabbitMQ/" style="font-size: 1.05rem;">RabbitMQ<sup>1</sup></a><a href="/tags/Redis/" style="font-size: 1.05rem;">Redis<sup>1</sup></a><a href="/tags/SSL/" style="font-size: 1.05rem;">SSL<sup>1</sup></a><a href="/tags/Spring-MVC/" style="font-size: 1.05rem;">Spring MVC<sup>1</sup></a><a href="/tags/Thunderbird/" style="font-size: 1.05rem;">Thunderbird<sup>1</sup></a><a href="/tags/Ubuntu/" style="font-size: 1.05rem;">Ubuntu<sup>1</sup></a><a href="/tags/VS-Code/" style="font-size: 1.05rem;">VS Code<sup>1</sup></a><a href="/tags/WebMvcConfigurer/" style="font-size: 1.05rem;">WebMvcConfigurer<sup>1</sup></a><a href="/tags/Windows/" style="font-size: 1.05rem;">Windows<sup>1</sup></a><a href="/tags/npm/" style="font-size: 1.05rem;">npm<sup>1</sup></a><a href="/tags/sql-mode/" style="font-size: 1.05rem;">sql_mode<sup>1</sup></a><a href="/tags/x-delayed-message/" style="font-size: 1.05rem;">x-delayed-message<sup>1</sup></a><a href="/tags/%E6%89%B9%E9%87%8F%E8%AE%B8%E5%8F%AF/" style="font-size: 1.05rem;">批量许可<sup>1</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>归档</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/12/"><span class="card-archive-list-date">十二月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/07/"><span class="card-archive-list-date">七月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/11/"><span class="card-archive-list-date">十一月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/08/"><span class="card-archive-list-date">八月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">8</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original">原创</a><span class="post-meta-categories"><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%BF%90%E7%BB%B4/" itemprop="url">运维</a><i class="anzhiyufont anzhiyu-icon-angle-right post-meta-separator"></i><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%BF%90%E7%BB%B4/Docker/" itemprop="url">Docker</a></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/Docker/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Docker</span></a><a class="article-meta__tags" href="/tags/Docker-Engine/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Docker Engine</span></a><a class="article-meta__tags" href="/tags/Docker-Compose/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>Docker Compose</span></a></span></div></div><h1 class="post-title" itemprop="name headline">Docker 与 Docker Compose 常用命令速查表</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" itemprop="dateCreated datePublished" datetime="2026-12-25T10:11:23.000Z" title="发表于 2026-12-25 18:11:23">2026-12-25</time><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-history post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" itemprop="dateCreated datePublished" datetime="2026-12-25T10:14:02.835Z" title="更新于 2026-12-25 18:14:02">2026-12-25</time></span></div><div class="meta-secondline"></div></div></div><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section><div id="post-top-cover"><img class="nolazyload" id="post-top-bg" src="/img/default_cover.jpg"></div></header><main id="blog-container"><div class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container" itemscope itemtype="https://blog.ppaet.top/docker-compose-cheatsheet.html"><header><a class="post-meta-categories" href="/categories/%E8%BF%90%E7%BB%B4/" itemprop="url">运维</a><a class="post-meta-categories" href="/categories/%E8%BF%90%E7%BB%B4/Docker/" itemprop="url">Docker</a><a href="/tags/Docker/" tabindex="-1" itemprop="url">Docker</a><a href="/tags/Docker-Engine/" tabindex="-1" itemprop="url">Docker Engine</a><a href="/tags/Docker-Compose/" tabindex="-1" itemprop="url">Docker Compose</a><h1 id="CrawlerTitle" itemprop="name headline">Docker 与 Docker Compose 常用命令速查表</h1><span itemprop="author" itemscope itemtype="http://schema.org/Person">ppaet</span><time itemprop="dateCreated datePublished" datetime="2026-12-25T10:11:23.000Z" title="发表于 2026-12-25 18:11:23">2026-12-25</time><time itemprop="dateCreated datePublished" datetime="2026-12-25T10:14:02.835Z" title="更新于 2026-12-25 18:14:02">2026-12-25</time></header><p>查日志、进容器、更新服务时，先看下表。Docker 列示例用容器名 <code>web</code>，Compose 列用 Compose 服务名 <code>api</code>。在 <code>compose.yaml</code> 所在目录执行 <code>docker compose</code> 命令。用 <code>docker ps -a</code> 查容器名，用 <code>docker compose config --services</code> 查服务名。</p>
+<span id="more"></span>
+
+<h2 id="常用操作对照表"><a href="#常用操作对照表" class="headerlink" title="常用操作对照表"></a>常用操作对照表</h2><table>
+<thead>
+<tr>
+<th>要做什么</th>
+<th>Docker 容器</th>
+<th>Compose 服务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查看状态，含已退出的容器</td>
+<td><code>docker ps -a</code></td>
+<td><code>docker compose ps -a</code></td>
+</tr>
+<tr>
+<td>启动已有容器</td>
+<td><code>docker start web</code></td>
+<td><code>docker compose start api</code></td>
+</tr>
+<tr>
+<td>停止并保留容器</td>
+<td><code>docker stop web</code></td>
+<td><code>docker compose stop api</code></td>
+</tr>
+<tr>
+<td>重启</td>
+<td><code>docker restart web</code></td>
+<td><code>docker compose restart api</code></td>
+</tr>
+<tr>
+<td>跟踪最近 100 行及新增日志</td>
+<td><code>docker logs --tail 100 -f web</code></td>
+<td><code>docker compose logs --tail 100 -f api</code></td>
+</tr>
+<tr>
+<td>查最近半小时日志</td>
+<td><code>docker logs --since 30m -t web</code></td>
+<td><code>docker compose logs --since 30m -t api</code></td>
+</tr>
+<tr>
+<td>进入运行中的容器</td>
+<td><code>docker exec -it web sh</code></td>
+<td><code>docker compose exec api sh</code></td>
+</tr>
+<tr>
+<td>查看进程</td>
+<td><code>docker top web</code></td>
+<td><code>docker compose top api</code></td>
+</tr>
+<tr>
+<td>查看 CPU 和内存</td>
+<td><code>docker stats --no-stream web</code></td>
+<td><code>docker compose stats --no-stream api</code></td>
+</tr>
+<tr>
+<td>删除已停止的容器</td>
+<td><code>docker rm web</code></td>
+<td><code>docker compose rm api</code></td>
+</tr>
+</tbody></table>
+<p>首次启动 Compose 项目用 <code>docker compose up -d</code>。只想暂时停机用 <code>docker compose stop</code>，下次用 <code>docker compose start</code> 即可。</p>
+<p><a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/compose/exec/">Compose exec</a> 默认提供交互式终端。镜像装有 Bash 时可以把 <code>sh</code> 换成 <code>bash</code>。按 <code>Ctrl+C</code> 结束日志跟踪，用 <code>exit</code> 退出交互式 Shell。</p>
+<h2 id="Compose-启动与更新"><a href="#Compose-启动与更新" class="headerlink" title="Compose 启动与更新"></a>Compose 启动与更新</h2><h3 id="改了什么，就用哪条命令"><a href="#改了什么，就用哪条命令" class="headerlink" title="改了什么，就用哪条命令"></a>改了什么，就用哪条命令</h3><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首次创建并后台启动整个项目</td>
+<td><code>docker compose up -d</code></td>
+</tr>
+<tr>
+<td>启动 API 及其依赖</td>
+<td><code>docker compose up -d api</code></td>
+</tr>
+<tr>
+<td>修改了端口、挂载或传给容器的环境变量</td>
+<td><code>docker compose up -d api</code></td>
+</tr>
+<tr>
+<td>修改了需要打包进镜像的代码或 Dockerfile</td>
+<td><code>docker compose up -d --build api</code></td>
+</tr>
+<tr>
+<td>依赖已运行，仅重新构建并更新 API</td>
+<td><code>docker compose up -d --build --no-deps api</code></td>
+</tr>
+<tr>
+<td>配置未变，仍要重建容器</td>
+<td><code>docker compose up -d --force-recreate api</code></td>
+</tr>
+<tr>
+<td>用服务配置开一个临时容器，退出时删除</td>
+<td><code>docker compose run --rm api sh</code></td>
+</tr>
+<tr>
+<td>拆除项目容器和项目网络</td>
+<td><code>docker compose down</code></td>
+</tr>
+</tbody></table>
+<p><strong>改了 <code>.env</code> 后变量没变？</strong> <a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/compose/restart/">restart</a> 只重启已有容器。先确认服务通过 <code>environment</code> 或 <code>env_file</code> 引用了变量，再执行 <a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/compose/up/">up -d</a>。Compose 检测到服务配置或镜像变化时会重新创建容器。</p>
+<h3 id="更新镜像仓库里的版本"><a href="#更新镜像仓库里的版本" class="headerlink" title="更新镜像仓库里的版本"></a>更新镜像仓库里的版本</h3><p>适用于配置了 <code>image</code> 的服务。先拉取镜像，再更新容器，最后检查运行状态。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">docker compose pull api</span><br><span class="line">docker compose up -d api</span><br><span class="line">docker compose ps -a</span><br><span class="line">docker compose logs --<span class="built_in">tail</span> 50 api</span><br></pre></td></tr></table></figure>
+
+<p>如果服务用 <code>build</code> 从本地源码构建，怀疑缓存影响结果时可以重新构建。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker compose build --no-cache --pull api</span><br><span class="line">docker compose up -d api</span><br></pre></td></tr></table></figure>
+
+<h3 id="指定配置文件和项目"><a href="#指定配置文件和项目" class="headerlink" title="指定配置文件和项目"></a>指定配置文件和项目</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 先校验，再用同一组参数启动</span></span><br><span class="line">docker compose -f compose.prod.yaml --env-file .env.prod -p shop config -q</span><br><span class="line">docker compose -f compose.prod.yaml --env-file .env.prod -p shop up -d</span><br><span class="line"></span><br><span class="line"><span class="comment"># 依次载入基础配置和开发环境覆盖项</span></span><br><span class="line">docker compose -f compose.yaml -f compose.dev.yaml up -d</span><br></pre></td></tr></table></figure>
+
+<p>后续查看日志、重启或停止时，沿用相同的 <code>-f</code>、<code>--env-file</code> 和 <code>-p</code> 参数，避免操作到其他项目。</p>
+<h2 id="服务启动失败排查"><a href="#服务启动失败排查" class="headerlink" title="服务启动失败排查"></a>服务启动失败排查</h2><ol>
+<li>检查当前 Docker 环境和服务端连接。若只有客户端版本，先检查 Docker Engine 是否启动。</li>
+<li>校验 Compose 配置，查看哪些服务已退出或正在重启。</li>
+<li>查看故障服务带时间戳的日志。容器已退出时，先查日志，等服务运行后再使用 <code>exec</code>。</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">docker context show</span><br><span class="line">docker version</span><br><span class="line">docker compose version</span><br><span class="line">docker compose config -q</span><br><span class="line">docker compose ps -a</span><br><span class="line">docker compose logs --since 1h --<span class="built_in">tail</span> 200 -t api</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>进一步检查</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查看当前机器可见的 Compose 项目，含已停止的项目</td>
+<td><code>docker compose ls -a</code></td>
+</tr>
+<tr>
+<td>查看合并、替换变量后的配置，分享前注意脱敏</td>
+<td><code>docker compose config</code></td>
+</tr>
+<tr>
+<td>同时跟踪两个服务的日志</td>
+<td><code>docker compose logs -f api redis</code></td>
+</tr>
+<tr>
+<td>查容器端口映射</td>
+<td><code>docker port web</code></td>
+</tr>
+<tr>
+<td>查服务的容器端口 8080 映射到哪里</td>
+<td><code>docker compose port api 8080</code></td>
+</tr>
+<tr>
+<td>查容器退出码、挂载和网络等信息</td>
+<td><code>docker inspect web</code></td>
+</tr>
+</tbody></table>
+<h2 id="单容器运行与文件复制"><a href="#单容器运行与文件复制" class="headerlink" title="单容器运行与文件复制"></a>单容器运行与文件复制</h2><h3 id="本机启动-Nginx"><a href="#本机启动-Nginx" class="headerlink" title="本机启动 Nginx"></a>本机启动 Nginx</h3><p>下例仅将端口绑定到本机，启动后访问 <code>http://127.0.0.1:8080/</code>。多行命令使用 Bash 或 WSL 的续行符，在 PowerShell 中可去掉反斜杠并合成一行执行。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">docker run -d \</span><br><span class="line">  --name web \</span><br><span class="line">  -p 127.0.0.1:8080:80 \</span><br><span class="line">  --restart unless-stopped \</span><br><span class="line">  nginx:alpine</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-d</code> &#x2F; <code>-it</code></td>
+<td>后台运行 &#x2F; 交互式终端</td>
+</tr>
+<tr>
+<td><code>--name web</code></td>
+<td>指定容器名</td>
+</tr>
+<tr>
+<td><code>-p 127.0.0.1:8080:80</code></td>
+<td>将宿主机回环地址的 8080 端口转发到容器的 80 端口</td>
+</tr>
+<tr>
+<td><code>-v mydata:/data</code></td>
+<td>将命名卷挂载到容器的 <code>/data</code></td>
+</tr>
+<tr>
+<td><code>-v /srv/html:/usr/share/nginx/html:ro</code></td>
+<td>将宿主机目录只读挂载到容器</td>
+</tr>
+<tr>
+<td><code>-e TZ=Asia/Shanghai</code> &#x2F; <code>--env-file .env</code></td>
+<td>传入单个变量 &#x2F; 从文件加载变量</td>
+</tr>
+<tr>
+<td><code>--restart unless-stopped</code></td>
+<td>自动重启，手动停止后保持停止</td>
+</tr>
+<tr>
+<td><code>--rm</code></td>
+<td>临时容器退出后自动删除，不能与重启策略同时使用</td>
+</tr>
+<tr>
+<td><code>--cpus 1 -m 512m</code></td>
+<td>限制 CPU 和内存</td>
+</tr>
+</tbody></table>
+<h3 id="复制文件"><a href="#复制文件" class="headerlink" title="复制文件"></a>复制文件</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 容器 → 宿主机</span></span><br><span class="line">docker <span class="built_in">cp</span> web:/etc/nginx/nginx.conf ./nginx.conf</span><br><span class="line"></span><br><span class="line"><span class="comment"># 宿主机 → 容器，会覆盖目标文件</span></span><br><span class="line">docker <span class="built_in">cp</span> ./nginx.conf web:/etc/nginx/nginx.conf</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查语法，通过后才重载</span></span><br><span class="line">docker <span class="built_in">exec</span> web nginx -t &amp;&amp; docker <span class="built_in">exec</span> web nginx -s reload</span><br></pre></td></tr></table></figure>
+
+<p>直接复制到容器可写层的文件会随容器删除。长期使用的配置可参考 <a href="/docker%E5%AE%89%E8%A3%85nginx.html">Docker 安装 Nginx 并挂载配置</a>。</p>
+<h2 id="镜像构建与传输"><a href="#镜像构建与传输" class="headerlink" title="镜像构建与传输"></a>镜像构建与传输</h2><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>列出本地镜像</td>
+<td><code>docker image ls</code></td>
+</tr>
+<tr>
+<td>拉取指定标签</td>
+<td><code>docker pull nginx:alpine</code></td>
+</tr>
+<tr>
+<td>用当前目录作为构建上下文</td>
+<td><code>docker build -t myapp:1.0 .</code></td>
+</tr>
+<tr>
+<td>查看镜像详情</td>
+<td><code>docker image inspect myapp:1.0</code></td>
+</tr>
+<tr>
+<td>查看构建历史</td>
+<td><code>docker history myapp:1.0</code></td>
+</tr>
+<tr>
+<td>导出镜像</td>
+<td><code>docker save -o myapp.tar myapp:1.0</code></td>
+</tr>
+<tr>
+<td>在另一台机器导入镜像</td>
+<td><code>docker load -i myapp.tar</code></td>
+</tr>
+<tr>
+<td>删除本地镜像标签</td>
+<td><code>docker image rm myapp:1.0</code></td>
+</tr>
+</tbody></table>
+<p>推送到 Docker Hub 前，将 <code>yourname</code> 换成有推送权限的用户名或组织名。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">docker login</span><br><span class="line">docker tag myapp:1.0 yourname/myapp:1.0</span><br><span class="line">docker push yourname/myapp:1.0</span><br><span class="line">docker <span class="built_in">logout</span></span><br></pre></td></tr></table></figure>
+
+<p><code>docker save</code> 只导出镜像。数据库卷需要单独备份。</p>
+<h2 id="数据卷与网络"><a href="#数据卷与网络" class="headerlink" title="数据卷与网络"></a>数据卷与网络</h2><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>数据卷</th>
+<th>网络</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>列出</td>
+<td><code>docker volume ls</code></td>
+<td><code>docker network ls</code></td>
+</tr>
+<tr>
+<td>创建</td>
+<td><code>docker volume create mydata</code></td>
+<td><code>docker network create mynet</code></td>
+</tr>
+<tr>
+<td>查看详情</td>
+<td><code>docker volume inspect mydata</code></td>
+<td><code>docker network inspect mynet</code></td>
+</tr>
+<tr>
+<td>查关联容器</td>
+<td><code>docker ps -a --filter volume=mydata</code></td>
+<td><code>docker ps -a --filter network=mynet</code></td>
+</tr>
+</tbody></table>
+<p>把已有容器加入网络用 <code>docker network connect mynet web</code>，断开用 <code>docker network disconnect mynet web</code>。Compose 项目内的服务连接同一网络后，可用服务名和容器端口通信，例如 <code>redis:6379</code>。</p>
+<h2 id="清理磁盘前先确认范围"><a href="#清理磁盘前先确认范围" class="headerlink" title="清理磁盘前先确认范围"></a>清理磁盘前先确认范围</h2><p>先运行 <code>docker system df -v</code> 查看占用，再按需选择下表中的单项操作。<strong>不要整表依次执行。</strong> 例如，删除已停止的数据库容器后，原来关联的卷可能变成未使用的卷，后续清理就可能删除其中的数据。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>会删除什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docker builder prune</code></td>
+<td>未使用的构建缓存</td>
+</tr>
+<tr>
+<td><code>docker image prune</code></td>
+<td>悬空镜像</td>
+</tr>
+<tr>
+<td><code>docker image prune -a</code></td>
+<td>没有任何容器引用的镜像</td>
+</tr>
+<tr>
+<td><code>docker container prune</code></td>
+<td>所有已停止的容器及其可写层</td>
+</tr>
+<tr>
+<td><code>docker network prune</code></td>
+<td>未使用的网络，不含系统内置网络</td>
+</tr>
+<tr>
+<td><code>docker compose down -v</code></td>
+<td>项目容器、项目网络、声明的非外部命名卷及容器附带的匿名卷</td>
+</tr>
+<tr>
+<td><code>docker volume prune</code></td>
+<td>未被任何容器引用的本地匿名卷</td>
+</tr>
+<tr>
+<td><code>docker volume prune -a</code></td>
+<td>未被任何容器引用的本地卷，<strong>包括命名卷</strong></td>
+</tr>
+<tr>
+<td><code>docker system prune -a --volumes</code></td>
+<td>已停止的容器、未使用的网络和镜像、构建缓存及未使用的匿名卷</td>
+</tr>
+</tbody></table>
+<p>普通的 <a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/compose/down/">docker compose down</a> 默认保留卷，但下次 <code>up</code> 不会自动重新挂载原来的匿名卷。数据库建议使用命名卷或明确的宿主机目录。执行 <a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/volume/prune/">volume prune</a> 或 <a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/system/prune/">system prune</a> 前，确认当前 Docker 环境、挂载位置和备份可用性。</p>
+<h2 id="相关教程"><a href="#相关教程" class="headerlink" title="相关教程"></a>相关教程</h2><ul>
+<li><a href="/Ubuntu-%E5%AE%89%E8%A3%85-Docker.html">Ubuntu 安装 Docker Engine 和 Compose 插件</a></li>
+<li><a href="/docker%E5%AE%89%E8%A3%85redis-6-2-14.html">Docker 安装 Redis 并配置 AOF 持久化</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/">Docker CLI 命令参考</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/compose/">Docker Compose 命令参考</a></li>
+</ul>
+</article><div class="post-copyright"><div class="copyright-cc-box"><i class="anzhiyufont anzhiyu-icon-copyright"></i></div><div class="post-copyright__author_box"><a class="post-copyright__author_img" target="_blank" rel="noopener" href="https://github.com/ppaet" title="头像"><img class="post-copyright__author_img_back" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/512.png" title="头像" alt="头像"><img class="post-copyright__author_img_front" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/512.png" title="头像" alt="头像"></a><div class="post-copyright__author_name">ppaet</div><div class="post-copyright__author_desc"></div></div><div class="post-copyright__post__info"><a class="post-copyright__original" title="该文章为原创文章，注意版权协议" href="https://blog.ppaet.top/docker-compose-cheatsheet.html">原创</a><a class="post-copyright-title"><span onclick="rm.copyPageUrl('https://blog.ppaet.top/docker-compose-cheatsheet.html')">Docker 与 Docker Compose 常用命令速查表</span></a></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"></div><div class="shareRight"><div class="share-link mobile"><div class="share-qrcode"><div class="share-button" title="使用手机访问这篇文章"><i class="anzhiyufont anzhiyu-icon-qrcode"></i></div><div class="share-main"><div class="share-main-all"><div id="qrcode" title="https://blog.ppaet.top/docker-compose-cheatsheet.html"></div><div class="reward-dec">使用手机访问这篇文章</div></div></div></div></div><div class="share-link weibo"><a class="share-button" target="_blank" href="https://service.weibo.com/share/share.php?title=Docker 与 Docker Compose 常用命令速查表&amp;url=https://blog.ppaet.top/docker-compose-cheatsheet.html&amp;pic=/img/default_cover.jpg" rel="external nofollow noreferrer noopener"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a></div><script>function copyCurrentPageUrl() {
+  var currentPageUrl = window.location.href;
+  var input = document.createElement("input");
+  input.setAttribute("value", currentPageUrl);
+  document.body.appendChild(input);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  document.body.removeChild(input);
+}</script><div class="share-link copyurl"><div class="share-button" id="post-share-url" title="复制链接" onclick="copyCurrentPageUrl()"><i class="anzhiyufont anzhiyu-icon-link"></i></div></div></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://blog.ppaet.top" target="_blank">ppaet的个人博客</a>！</span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__box"><div class="post-meta__box__tag-list"><a class="post-meta__box__tags" href="/tags/Docker/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>Docker<span class="tagsPageCount">6</span></a><a class="post-meta__box__tags" href="/tags/Docker-Engine/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>Docker Engine<span class="tagsPageCount">2</span></a><a class="post-meta__box__tags" href="/tags/Docker-Compose/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>Docker Compose<span class="tagsPageCount">1</span></a></div></div></div><div class="post_share"><div class="social-share" data-image="/img/default_cover.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"/><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer="defer"></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/KMS-%E6%BF%80%E6%B4%BB-Windows-%E5%92%8C-Office.html"><img class="prev-cover" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">KMS 激活 Windows 和 Office：使用 kms.ppaet.top 的手动方法</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="anzhiyufont anzhiyu-icon-thumbs-up fa-fw" style="font-size: 1.5rem; margin-right: 4px"></i><span>喜欢这篇文章的人也看了</span></div><div class="relatedPosts-list"><div><a href="/Ubuntu-%E5%AE%89%E8%A3%85-Docker.html" title="Ubuntu 安装 Docker Engine：配置官方 Apt 存储库"><img class="cover" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2025-08-12</div><div class="title">Ubuntu 安装 Docker Engine：配置官方 Apt 存储库</div></div></a></div><div><a href="/Docker%E5%AE%89%E8%A3%85ElasticSearch.html" title="Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码"><img class="cover" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2025-11-12</div><div class="title">Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码</div></div></a></div><div><a href="/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html" title="Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件"><img class="cover" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2025-08-14</div><div class="title">Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件</div></div></a></div><div><a href="/docker%E5%AE%89%E8%A3%85nginx.html" title="Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录"><img class="cover" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2025-08-11</div><div class="title">Docker 安装 Nginx：挂载配置、日志、SSL 与站点目录</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="author-info-avatar"><img class="avatar-img" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/512.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__description">记录 Docker、Linux、Java 与开发工具的实践笔记。</div><div class="author-info__bottom-group"><a class="author-info__bottom-group-left" target="_blank" rel="noopener" href="https://github.com/ppaet"><h1 class="author-info__name">ppaet</h1><div class="author-info__desc"></div></a><div class="card-info-social-icons is-center"><a class="social-icon faa-parent animated-hover" href="https://github.com/ppaet/ppaet_blog_hexo_fluid" target="_blank" title="GitHub"><i class="anzhiyufont anzhiyu-icon-github"></i></a></div></div></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bullhorn anzhiyu-shake"></i><span>公告</span></div><div class="announcement_content">分享可复现的技术实践，欢迎通过评论交流。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bars"></i><span>文章目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E5%AF%B9%E7%85%A7%E8%A1%A8"><span class="toc-number">1.</span> <span class="toc-text">常用操作对照表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Compose-%E5%90%AF%E5%8A%A8%E4%B8%8E%E6%9B%B4%E6%96%B0"><span class="toc-number">2.</span> <span class="toc-text">Compose 启动与更新</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%94%B9%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%8C%E5%B0%B1%E7%94%A8%E5%93%AA%E6%9D%A1%E5%91%BD%E4%BB%A4"><span class="toc-number">2.1.</span> <span class="toc-text">改了什么，就用哪条命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E9%95%9C%E5%83%8F%E4%BB%93%E5%BA%93%E9%87%8C%E7%9A%84%E7%89%88%E6%9C%AC"><span class="toc-number">2.2.</span> <span class="toc-text">更新镜像仓库里的版本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%87%E5%AE%9A%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E5%92%8C%E9%A1%B9%E7%9B%AE"><span class="toc-number">2.3.</span> <span class="toc-text">指定配置文件和项目</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%8D%E5%8A%A1%E5%90%AF%E5%8A%A8%E5%A4%B1%E8%B4%A5%E6%8E%92%E6%9F%A5"><span class="toc-number">3.</span> <span class="toc-text">服务启动失败排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%95%E5%AE%B9%E5%99%A8%E8%BF%90%E8%A1%8C%E4%B8%8E%E6%96%87%E4%BB%B6%E5%A4%8D%E5%88%B6"><span class="toc-number">4.</span> <span class="toc-text">单容器运行与文件复制</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%AC%E6%9C%BA%E5%90%AF%E5%8A%A8-Nginx"><span class="toc-number">4.1.</span> <span class="toc-text">本机启动 Nginx</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E5%88%B6%E6%96%87%E4%BB%B6"><span class="toc-number">4.2.</span> <span class="toc-text">复制文件</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%95%9C%E5%83%8F%E6%9E%84%E5%BB%BA%E4%B8%8E%E4%BC%A0%E8%BE%93"><span class="toc-number">5.</span> <span class="toc-text">镜像构建与传输</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%8D%B7%E4%B8%8E%E7%BD%91%E7%BB%9C"><span class="toc-number">6.</span> <span class="toc-text">数据卷与网络</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B8%85%E7%90%86%E7%A3%81%E7%9B%98%E5%89%8D%E5%85%88%E7%A1%AE%E8%AE%A4%E8%8C%83%E5%9B%B4"><span class="toc-number">7.</span> <span class="toc-text">清理磁盘前先确认范围</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E5%85%B3%E6%95%99%E7%A8%8B"><span class="toc-number">8.</span> <span class="toc-text">相关教程</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-history"></i><span>最近发布</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/docker-compose-cheatsheet.html" title="Docker 与 Docker Compose 常用命令速查表"><img src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Docker 与 Docker Compose 常用命令速查表"/></a><div class="content"><a class="title" href="/docker-compose-cheatsheet.html" title="Docker 与 Docker Compose 常用命令速查表">Docker 与 Docker Compose 常用命令速查表</a><time datetime="2026-12-25T10:11:23.000Z" title="发表于 2026-12-25 18:11:23">2026-12-25</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/KMS-%E6%BF%80%E6%B4%BB-Windows-%E5%92%8C-Office.html" title="KMS 激活 Windows 和 Office：使用 kms.ppaet.top 的手动方法"><img src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="KMS 激活 Windows 和 Office：使用 kms.ppaet.top 的手动方法"/></a><div class="content"><a class="title" href="/KMS-%E6%BF%80%E6%B4%BB-Windows-%E5%92%8C-Office.html" title="KMS 激活 Windows 和 Office：使用 kms.ppaet.top 的手动方法">KMS 激活 Windows 和 Office：使用 kms.ppaet.top 的手动方法</a><time datetime="2026-07-24T02:45:51.000Z" title="发表于 2026-07-24 10:45:51">2026-07-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/Docker%E5%AE%89%E8%A3%85ElasticSearch.html" title="Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码"><img src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码"/></a><div class="content"><a class="title" href="/Docker%E5%AE%89%E8%A3%85ElasticSearch.html" title="Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码">Docker 安装 Elasticsearch 9.2.1：配置挂载、CORS 与安全密码</a><time datetime="2025-11-12T03:33:20.000Z" title="发表于 2025-11-12 11:33:20">2025-11-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/Mysql%E5%85%B3%E9%97%ADONLY-FULL-GROUP-BY.html" title="MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法"><img src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法"/></a><div class="content"><a class="title" href="/Mysql%E5%85%B3%E9%97%ADONLY-FULL-GROUP-BY.html" title="MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法">MySQL 5.7/8 关闭 ONLY_FULL_GROUP_BY：配置与验证方法</a><time datetime="2025-08-18T08:20:36.000Z" title="发表于 2025-08-18 16:20:36">2025-08-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html" title="Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件"><img src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/default_cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件"/></a><div class="content"><a class="title" href="/Docker%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AERabbitMQ%E5%B9%B6%E5%AE%89%E8%A3%85x-delayed-message%E6%8F%92%E4%BB%B6.html" title="Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件">Docker 安装 RabbitMQ 4.1.2 与 x-delayed-message 延迟消息插件</a><time datetime="2025-08-14T07:46:34.000Z" title="发表于 2025-08-14 15:46:34">2025-08-14</time></div></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="footer_custom_text">技术实践与问题记录</div></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright">&copy;2025 - 2026 By <a class="footer-bar-link" href="https://github.com/ppaet" title="ppaet" target="_blank">ppaet</a></div></div><div id="footer-type-tips"></div></div><div class="footer-bar-right"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/ppaet/ppaet_blog_hexo_fluid" title="源码">源码</a><a class="footer-bar-link" target="_blank" rel="noopener" href="https://docs.anheyu.com/" title="主题文档">主题文档</a></div></div></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">文章</div><div class="length-num">11</div></a><a href="/tags/" title="tag"><div class="headline">标签</div><div class="length-num">28</div></a><a href="/categories/" title="category"><div class="headline">分类</div><div class="length-num">9</div></a></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="显示模式"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>显示模式</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://hexo.anheyu.com/" title="博客"><img class="back-menu-item-icon" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/favicon.ico" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://image.anheyu.com/" title="安知鱼图床"><img class="back-menu-item-icon" src= "/img/loading.gif" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://image.anheyu.com/favicon.ico" alt="安知鱼图床"/><span class="back-menu-item-text">安知鱼图床</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 归档</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随机文章</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/CORS/" style="font-size: 0.88rem;">CORS<sup>2</sup></a><a href="/tags/Docker/" style="font-size: 0.88rem;">Docker<sup>6</sup></a><a href="/tags/Docker-Engine/" style="font-size: 0.88rem;">Docker Engine<sup>2</sup></a><a href="/tags/Elasticsearch/" style="font-size: 0.88rem;">Elasticsearch<sup>1</sup></a><a href="/tags/ExecutionPolicy/" style="font-size: 0.88rem;">ExecutionPolicy<sup>1</sup></a><a href="/tags/GPG/" style="font-size: 0.88rem;">GPG<sup>1</sup></a><a href="/tags/KMS/" style="font-size: 0.88rem;">KMS<sup>1</sup></a><a href="/tags/MySQL/" style="font-size: 0.88rem;">MySQL<sup>1</sup></a><a href="/tags/ONLY-FULL-GROUP-BY/" style="font-size: 0.88rem;">ONLY_FULL_GROUP_BY<sup>1</sup></a><a href="/tags/Office/" style="font-size: 0.88rem;">Office<sup>1</sup></a><a href="/tags/PGP/" style="font-size: 0.88rem;">PGP<sup>1</sup></a><a href="/tags/PowerShell/" style="font-size: 0.88rem;">PowerShell<sup>1</sup></a><a href="/tags/RabbitMQ/" style="font-size: 0.88rem;">RabbitMQ<sup>1</sup></a><a href="/tags/Thunderbird/" style="font-size: 0.88rem;">Thunderbird<sup>1</sup></a><a href="/tags/Ubuntu/" style="font-size: 0.88rem;">Ubuntu<sup>1</sup></a><a href="/tags/VS-Code/" style="font-size: 0.88rem;">VS Code<sup>1</sup></a><a href="/tags/Windows/" style="font-size: 0.88rem;">Windows<sup>1</sup></a><a href="/tags/npm/" style="font-size: 0.88rem;">npm<sup>1</sup></a><a href="/tags/x-delayed-message/" style="font-size: 0.88rem;">x-delayed-message<sup>1</sup></a><a href="/tags/%E6%89%B9%E9%87%8F%E8%AE%B8%E5%8F%AF/" style="font-size: 0.88rem;">批量许可<sup>1</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="anzhiyufont anzhiyu-icon-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="anzhiyufont anzhiyu-icon-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;null&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.cbd.int/@fancyapps/ui@6.1.6/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.cbd.int/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.js"></script><script async src="/anzhiyu/random.js"></script><div class="js-pjax"><input type="hidden" name="page-type" id="page-type" value="post"></div><script async data-pjax src="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/waterfall/waterfall.js"></script><script src="https://cdn.cbd.int/qrcodejs@1.0.0/qrcode.min.js"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css"><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.cbd.int/anzhiyu-blog-static@1.0.1/js/APlayer.min.js"></script><script src="https://cdn.cbd.int/hexo-anzhiyu-music@1.0.1/assets/js/Meting2.min.js"></script><script src="https://cdn.cbd.int/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+var pjax = new Pjax({
+  elements: 'a:not([target="_blank"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+})
+
+document.addEventListener('pjax:send', function () {
+  // removeEventListener scroll 
+  anzhiyu.removeGlobalFnEvent('pjax')
+  anzhiyu.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+  
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+})
+
+document.addEventListener('pjax:complete', function () {
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+  }
+})</script><script charset="UTF-8" src="https://cdn.cbd.int/anzhiyu-theme-static@1.1.5/accesskey/accesskey.js"></script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>
